@@ -18,13 +18,19 @@ $yoga = wy_yoga_info();
 ?>
 <article class="wy-sheet wy-yoga">
 <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
-    <?php if ($yoga['wide']) : ?>
-        <img class="wy-yoga__hero" src="<?php echo esc_url($yoga['wide']); ?>" alt="Йога в Новобеличах" width="1280" height="720" fetchpriority="high">
-    <?php endif; ?>
     <h1 class="wy-sheet__title"><?php the_title(); ?></h1>
 
+    <?php if ($yoga['wide']) : ?>
+    <!-- Одна афиша на экран: широкий экран — 16:9, вертикальный — 9:16. Браузер скачивает только нужную. -->
+    <div class="wy-yoga__grid wy-yoga__grid--hero">
+        <picture class="wy-yoga__art">
+            <source media="(orientation: landscape) and (min-width: 721px)" srcset="<?php echo esc_url($yoga['wide']); ?>" width="886" height="498">
+            <img class="wy-yoga__poster" src="<?php echo esc_url($yoga['poster']); ?>" alt="Йога Бункер в Новобеличах по средам" width="864" height="1536" fetchpriority="high">
+        </picture>
+    <?php else : ?>
     <div class="wy-yoga__grid">
         <img class="wy-yoga__poster" src="<?php echo esc_url($yoga['poster']); ?>" alt="Йога Бункер в Новобеличах по средам" loading="lazy" width="864" height="1536">
+    <?php endif; ?>
 
         <div class="wy-yoga__info">
             <p class="wy-mod__kicker">Yoga class 🙏</p>

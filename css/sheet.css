@@ -298,15 +298,31 @@ html.wy-mode-light .site-content {
   }
 }
 
-/* Yoga page: 16:9 banner on top (images/yoga-wide.webp) */
-.wy-yoga__hero {
+/* Yoga page: one poster per screen (page-yoga.php <picture>) */
+.wy-yoga__grid--hero .wy-yoga__art {
   display: block;
-  width: 100%;
-  max-width: 1100px;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  margin: 0 0 20px;
-  border-radius: 16px;
-  box-shadow: 0 0 30px rgba(255, 200, 80, .22);
+}
+@media (orientation: landscape) and (min-width: 721px) {
+  /* широкий экран: афиша 16:9 во всю ширину, текст и карта под ней */
+  .wy-yoga__grid--hero {
+    grid-template-columns: 1fr;
+  }
+  .wy-yoga__grid--hero .wy-yoga__poster {
+    max-width: 1100px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .wy-yoga__grid--hero .wy-yoga__info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 0 28px;
+    align-items: start;
+  }
+  .wy-yoga__grid--hero .wy-yoga__info > * {
+    grid-column: 1;
+  }
+  .wy-yoga__grid--hero .wy-yoga__info > .wy-yoga__map {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+  }
 }
