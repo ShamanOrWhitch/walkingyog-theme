@@ -326,3 +326,254 @@ html.wy-mode-light .site-content {
     grid-row: 1 / span 8;
   }
 }
+
+/* ---------- Творческая лаборатория (page-creative-lab.php) ---------- */
+.wy-lab {
+  padding: 16px 0 60px;
+  color: #fff;
+}
+.wy-lab__title {
+  /* заголовок уже нарисован в центре картины — на компьютере только для поиска */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.wy-lab__map {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  aspect-ratio: 3 / 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(140, 80, 255, .25);
+}
+.wy-lab__zone {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background-image: var(--wy-lab-img);
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+  color: #fff;
+  text-decoration: none;
+  outline: none;
+  transition: filter .35s ease;
+}
+.wy-lab__zone--tl { background-position: 0 0; }
+.wy-lab__zone--tr { background-position: 100% 0; }
+.wy-lab__zone--bl { background-position: 0 100%; }
+.wy-lab__zone--br { background-position: 100% 100%; }
+.wy-lab__zone::after {
+  /* свечение зоны */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: inset 0 0 80px rgba(160, 120, 255, .55);
+  transition: opacity .35s ease;
+}
+.wy-lab__map:hover .wy-lab__zone:not(:hover):not(:focus-visible) {
+  filter: brightness(.55) saturate(.8);
+}
+.wy-lab__zone:hover,
+.wy-lab__zone:focus-visible {
+  filter: brightness(1.15) saturate(1.25);
+  animation: wy-lab-alive 3.2s ease-in-out infinite;
+}
+.wy-lab__zone:hover::after,
+.wy-lab__zone:focus-visible::after {
+  opacity: 1;
+  animation: wy-lab-shine 3.2s ease-in-out infinite;
+}
+@keyframes wy-lab-shine {
+  0%, 100% { box-shadow: inset 0 0 60px rgba(160, 120, 255, .45); }
+  50% { box-shadow: inset 0 0 110px rgba(120, 220, 255, .7); }
+}
+/* «оживление» без ролика: зона дышит светом (картина не двигается — швы ровные) */
+@keyframes wy-lab-alive {
+  0%, 100% { filter: brightness(1.12) saturate(1.2); }
+  50% { filter: brightness(1.35) saturate(1.45); }
+}
+.wy-lab__clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.wy-lab__zone:hover .wy-lab__clip { opacity: 1; }
+.wy-lab__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px 18px 14px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .75));
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.wy-lab__zone:hover .wy-lab__label,
+.wy-lab__zone:focus-visible .wy-lab__label {
+  opacity: 1;
+  transform: none;
+}
+.wy-lab__name {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.wy-lab__text {
+  display: block;
+  font-size: .9rem;
+  opacity: .85;
+}
+.wy-lab__content {
+  max-width: 900px;
+  margin: 24px auto 0;
+}
+
+/* телефон: зоны друг под другом, каждая — свой угол картины, подписи видны всегда */
+@media (max-width: 720px) {
+  .wy-lab__title {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+    margin: 0 0 12px;
+    text-align: center;
+    font-size: 1.6rem;
+  }
+  .wy-lab__map {
+    grid-template-columns: 1fr;
+    aspect-ratio: auto;
+    gap: 10px;
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
+  }
+  .wy-lab__zone {
+    aspect-ratio: 3 / 2;
+    border-radius: 16px;
+    background-size: 260% 260%;
+    animation: none !important;
+  }
+  .wy-lab__label {
+    opacity: 1;
+    transform: none;
+  }
+  .wy-lab__map:hover .wy-lab__zone:not(:hover) {
+    filter: none;
+  }
+}
+
+/* ---------- Раздел лаборатории (page-lab-section.php) ---------- */
+.wy-labsec__art {
+  height: clamp(160px, 28vw, 300px);
+  max-width: 1100px;
+  margin: 0 0 16px;
+  border-radius: 16px;
+  background-image: var(--wy-lab-img);
+  background-size: 260% 260%;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 40px rgba(140, 80, 255, .25);
+}
+.wy-labsec__back a {
+  color: #b9a4ff;
+  text-decoration: none;
+}
+.wy-labsec__lead {
+  max-width: 760px;
+  font-size: 1.1rem;
+  opacity: .9;
+}
+.wy-labsec__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  max-width: 1100px;
+  margin-top: 20px;
+}
+.wy-labsec__card {
+  position: relative;
+  display: block;
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(160, 120, 255, .3);
+  color: #fff;
+  text-decoration: none;
+  transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+}
+a.wy-labsec__card:hover,
+a.wy-labsec__card:focus-visible {
+  border-color: rgba(160, 120, 255, .9);
+  background: rgba(160, 120, 255, .12);
+  transform: translateY(-2px);
+  color: #fff;
+  text-decoration: none;
+}
+.wy-labsec__card-title {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.wy-labsec__card-text {
+  display: block;
+  margin-top: 6px;
+  opacity: .8;
+}
+.wy-labsec__card.is-soon {
+  opacity: .6;
+}
+.wy-labsec__soon {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: .75rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #b9a4ff;
+}
+
+/* ---------- Портал между страницами (js/wyPortal.js) ---------- */
+.wy-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.wy-portal.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.wy-portal__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.wy-portal.is-playing .wy-portal__video {
+  opacity: 1;
+}
+.wy-portal__wait {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160px;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+.wy-portal.is-waiting .wy-portal__wait {
+  opacity: 1;
+}

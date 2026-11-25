@@ -93,3 +93,8 @@ add_shortcode('wy_levels', function ($atts, $content = null) {
 if (file_exists(get_stylesheet_directory() . '/inc/yoga.php')) {
     require_once get_stylesheet_directory() . '/inc/yoga.php';
 }
+
+/* Творческая лаборатория и магические переходы порталом — inc/lab.php */
+if (file_exists(get_stylesheet_directory() . '/inc/lab.php')) {
+    require_once get_stylesheet_directory() . '/inc/lab.php';
+}
