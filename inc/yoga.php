@@ -1,0 +1,164 @@
+<?php
+/*
+ * Yoga class — «Йога Бункер в Новобеличах».
+ * Одно место для времени, адреса и ссылок: страница /yoga/ (page-yoga.php),
+ * блок на главной (index.php), пункт анимированного меню и разметка для
+ * поисковиков (schema.org + описание для Rank Math).
+ */
+defined('ABSPATH') || exit;
+
+function wy_yoga_info() {
+    $query = 'вулиця Олевська 3Г, Київ';
+    $page  = get_page_by_path('yoga');
+    $live  = $page && $page->post_status === 'publish';
+    return [
+        'name'         => 'Йога Бункер в Новобеличах',
+        'when'         => 'Среда, 19:30',
+        'when_short'   => 'Ср 19:30',
+        'day'          => 'Wednesday',
+        'time'         => '19:30',
+        'address'      => 'вул. Олевська, 3Г, Київ',
+        'address_full' => 'вул. Олевська, 3Г, Київ, 02000',
+        'street'       => 'вул. Олевська, 3Г',
+        'city'         => 'Київ',
+        'district'     => 'Новобіличі, Святошинський район',
+        'postal'       => '02000',
+        'instagram'    => 'https://www.instagram.com/yoga.tribalbunker/',
+        'poster'       => get_stylesheet_directory_uri() . '/images/yoga-bunker.webp',
+        'map'          => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($query),
+        'route'        => 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($query),
+        'embed'        => 'https://maps.google.com/maps?q=' . rawurlencode($query) . '&z=16&output=embed',
+        'url'          => $live ? get_permalink($page) : home_url('/yoga/'),
+        'page'         => $live ? $page : null,
+    ];
+}
+
+function wy_yoga_description() {
+    return 'Йога в Новобеличах (Киев): каждую среду в 19:30, вул. Олевська, 3Г. '
+         . 'Йога Бункер — карта и маршрут на странице.';
+}
+
+function wy_is_yoga_page() {
+    return is_page('yoga');
+}
+
+/* 1) Страница /yoga/ создаётся один раз, когда админ впервые откроет wp-admin.
+ *    Если её потом удалить, заново она не появится. */
+add_action('admin_init', function () {
+    if (get_option('wy_yoga_page_created') || !current_user_can('publish_pages')) {
+        return;
+    }
+    if (!get_page_by_path('yoga')) {
+        wp_insert_post([
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => 'Йога в Новобеличах',
+            'post_name'    => 'yoga',
+            'post_content' => '',
+            'post_excerpt' => wy_yoga_description(),
+        ]);
+    }
+    update_option('wy_yoga_page_created', 1, false);
+});
+
+/* 2) Пункт «Yoga class» в анимированном меню (плагин 0.5.0+, фильтр wya_menu_items),
+ *    если в админке плагина ещё нет пункта со ссылкой на /yoga. */
+add_filter('wya_menu_items', function ($items) {
+    $yoga = wy_yoga_info();
+    if (!$yoga['page']) {
+        return $items;
+    }
+    foreach ((array) $items as $item) {
+        if (!empty($item['url']) && stripos($item['url'], '/yoga') !== false) {
+            return $items;
+        }
+    }
+    $items[] = [
+        'title'       => 'Yoga class',
+        'url'         => $yoga['url'],
+        'description' => $yoga['when_short'] . ' · Новобеличи',
+        'icon'        => '',
+        'preview'     => $yoga['poster'],
+        'external'    => 0,
+        'new_tab'     => 0,
+        'enabled'     => 1,
+        'ring'        => 0,
+        'order'       => 999,
+    ];
+    return $items;
+});
+
+/* 3) Поисковики: описание и картинка /yoga/ для Rank Math.
+ *    Если в Rank Math для страницы заполнено своё — оно главнее. */
+add_filter('rank_math/frontend/description', function ($desc) {
+    if (!wy_is_yoga_page() || get_post_meta(get_queried_object_id(), 'rank_math_description', true)) {
+        return $desc;
+    }
+    return wy_yoga_description();
+});
+add_filter('rank_math/opengraph/facebook/image', function ($img) {
+    if (!wy_is_yoga_page() || $img) {
+        return $img;
+    }
+    return wy_yoga_info()['poster'];
+});
+
+/* 4) schema.org: еженедельное занятие по адресу — Google понимает «что, где, когда». */
+add_action('wp_head', function () {
+    if (!wy_is_yoga_page()) {
+        return;
+    }
+    $yoga = wy_yoga_info();
+    if (!defined('RANK_MATH_VERSION')) {
+        echo '<meta name="description" content="' . esc_attr(wy_yoga_description()) . '">' . "\n";
+        echo '<meta property="og:image" content="' . esc_url($yoga['poster']) . '">' . "\n";
+    }
+
+    // Ближайшая среда 19:30 по Киеву — startDate; повтор каждую неделю — eventSchedule.
+    $tz   = new DateTimeZone('Europe/Kyiv');
+    $next = new DateTime('now', $tz);
+    if (!($next->format('N') === '3' && $next->format('H:i') < $yoga['time'])) {
+        $next->modify('next wednesday');
+    }
+    $hm = array_map('intval', explode(':', $yoga['time']));
+    $next->setTime($hm[0], $hm[1]);
+
+    $data = [
+        '@context'            => 'https://schema.org',
+        '@type'               => 'Event',
+        'name'                => $yoga['name'],
+        'description'         => wy_yoga_description(),
+        'image'               => [$yoga['poster']],
+        'url'                 => $yoga['url'],
+        'startDate'           => $next->format('c'),
+        'eventStatus'         => 'https://schema.org/EventScheduled',
+        'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
+        'eventSchedule'       => [
+            '@type'            => 'Schedule',
+            'repeatFrequency'  => 'P1W',
+            'byDay'            => 'https://schema.org/' . $yoga['day'],
+            'startTime'        => $yoga['time'],
+            'scheduleTimezone' => 'Europe/Kyiv',
+        ],
+        'location'            => [
+            '@type'   => 'Place',
+            'name'    => $yoga['name'],
+            'hasMap'  => $yoga['map'],
+            'address' => [
+                '@type'           => 'PostalAddress',
+                'streetAddress'   => $yoga['street'],
+                'addressLocality' => $yoga['city'],
+                'addressRegion'   => $yoga['district'],
+                'postalCode'      => $yoga['postal'],
+                'addressCountry'  => 'UA',
+            ],
+        ],
+        'organizer'           => [
+            '@type'  => 'Organization',
+            'name'   => $yoga['name'],
+            'url'    => $yoga['url'],
+            'sameAs' => [$yoga['instagram']],
+        ],
+    ];
+    echo '<script type="application/ld+json">' . wp_json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
+}, 20);

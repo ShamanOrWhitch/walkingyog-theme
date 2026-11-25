@@ -117,3 +117,81 @@ body.home .wy-chest {
     margin: 0 auto;
   }
 }
+
+/* Yoga page: "Как нас найти" */
+.wy-yoga__h2 {
+  margin: 22px 0 8px;
+  font-size: 1.3rem;
+  color: #fff;
+}
+.wy-yoga__facts {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+.wy-yoga__uk {
+  opacity: .75;
+  font-size: .9rem;
+}
+
+/* Homepage: yoga block (index.php) */
+.wy-yoga-home {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  max-width: 420px;
+  margin: 14px auto 6px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(240, 178, 58, .08);
+  border: 1px solid rgba(240, 178, 58, .35);
+  text-align: left;
+  position: relative;
+  z-index: 8;
+}
+.wy-yoga-home__poster {
+  flex: 0 0 84px;
+}
+.wy-yoga-home__poster img {
+  display: block;
+  width: 84px;
+  height: auto;
+  border-radius: 10px;
+}
+.wy-yoga-home__text p {
+  margin: 0 0 4px;
+}
+.wy-yoga-home .wy-yoga-home__title {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.wy-yoga-home .wy-yoga-home__when {
+  color: #f0b23a !important;
+  font-weight: 700;
+}
+.wy-yoga-home .wy-yoga-home__where {
+  font-size: .9rem;
+}
+.wy-yoga-home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px !important;
+}
+.wy-yoga-home .wy-yoga__btn {
+  padding: 7px 14px;
+  font-size: .9rem;
+}
+.wy-yoga-home__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 360px) {
+  .wy-yoga-home {
+    flex-direction: column;
+    text-align: center;
+  }
+  .wy-yoga-home__actions {
+    justify-content: center;
+  }
+}

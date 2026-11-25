@@ -116,6 +116,23 @@ $wy_js = esc_url( get_template_directory_uri() ) . '/js/';
 <br><span class="namaste-lower">om mani padme hum</span>    </h1>
     <h2 style="margin:0 0 10px;color:#9aa">Держи баланс 🌐 —  by ShamanOrWitch</h2>
 
+    <?php if (function_exists('wy_yoga_info')) : $wy_yoga = wy_yoga_info(); ?>
+    <section class="wy-yoga-home" aria-label="Йога в Новобеличах">
+      <a class="wy-yoga-home__poster" href="<?php echo esc_url($wy_yoga['url']); ?>">
+        <img src="<?php echo esc_url($wy_yoga['poster']); ?>" alt="Йога Бункер в Новобеличах по средам" loading="lazy" width="864" height="1536">
+      </a>
+      <div class="wy-yoga-home__text">
+        <p class="wy-yoga-home__title">🧘 Йога в Новобеличах</p>
+        <p class="wy-yoga-home__when"><?php echo esc_html($wy_yoga['when']); ?></p>
+        <p class="wy-yoga-home__where">📍 <?php echo esc_html($wy_yoga['address']); ?></p>
+        <p class="wy-yoga-home__actions">
+          <a class="wy-yoga__btn" href="<?php echo esc_url($wy_yoga['route']); ?>" target="_blank" rel="noopener">Маршрут</a>
+          <a class="wy-yoga__btn wy-yoga__btn--ghost" href="<?php echo esc_url($wy_yoga['url']); ?>">Как найти</a>
+        </p>
+      </div>
+    </section>
+    <?php endif; ?>
+
     <div class="links">
       <button class="link" onclick="showTrailer()">🎬 Смотреть трейлер (30 MB)</button>
      <center> <h3> Musical portals </h3> </center>
