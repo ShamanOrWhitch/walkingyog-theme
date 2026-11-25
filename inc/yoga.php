@@ -105,12 +105,49 @@ add_filter('rank_math/frontend/description', function ($desc) {
     }
     return wy_yoga_description();
 });
-add_filter('rank_math/opengraph/facebook/image', function ($img) {
-    if (!wy_is_yoga_page() || $img) {
-        return $img;
+function wy_yoga_title() {
+    return 'Йога Бункер в Новобеличах — по средам в 19:30';
+}
+
+/* Заголовок для поиска и превью ссылок (Телеграм, Facebook…), если в Rank Math
+ * для страницы не задан свой. */
+add_filter('rank_math/frontend/title', function ($title) {
+    if (!wy_is_yoga_page() || get_post_meta(get_queried_object_id(), 'rank_math_title', true)) {
+        return $title;
     }
-    $yoga = wy_yoga_info();
-    return $yoga['wide'] ?: $yoga['poster'];
+    return wy_yoga_title() . ' | WalkingYog';
+});
+
+/* Картинка превью ссылки = «Изображение записи» страницы /yoga/.
+ * Rank Math сам берёт его для og:image с верными размерами. Ставим один раз
+ * images/yoga-share.jpg (JPEG — Телеграм и соцсети показывают его надёжнее webp),
+ * если у страницы ещё нет своего изображения. */
+add_action('admin_init', function () {
+    if (get_option('wy_yoga_share_v1') || !current_user_can('upload_files')) {
+        return;
+    }
+    $page = get_page_by_path('yoga');
+    $file = get_stylesheet_directory() . '/images/yoga-share.jpg';
+    if (!$page || !file_exists($file)) {
+        return;
+    }
+    if (!has_post_thumbnail($page)) {
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+        require_once ABSPATH . 'wp-admin/includes/media.php';
+        require_once ABSPATH . 'wp-admin/includes/image.php';
+        $tmp = wp_tempnam('yoga-share.jpg');
+        if (!$tmp || !copy($file, $tmp)) {
+            return;
+        }
+        $id = media_handle_sideload(['name' => 'yoga-bunker-novobelichi.jpg', 'tmp_name' => $tmp], $page->ID, wy_yoga_title());
+        if (is_wp_error($id)) {
+            @unlink($tmp);
+            return;
+        }
+        update_post_meta($id, '_wp_attachment_image_alt', wy_yoga_title());
+        set_post_thumbnail($page, $id);
+    }
+    update_option('wy_yoga_share_v1', 1, false);
 });
 
 /* 4) schema.org: еженедельное занятие по адресу — Google понимает «что, где, когда». */
@@ -121,7 +158,9 @@ add_action('wp_head', function () {
     $yoga = wy_yoga_info();
     if (!defined('RANK_MATH_VERSION')) {
         echo '<meta name="description" content="' . esc_attr(wy_yoga_description()) . '">' . "\n";
-        echo '<meta property="og:image" content="' . esc_url($yoga['poster']) . '">' . "\n";
+        echo '<meta property="og:title" content="' . esc_attr(wy_yoga_title()) . '">' . "\n";
+        echo '<meta property="og:description" content="' . esc_attr(wy_yoga_description()) . '">' . "\n";
+        echo '<meta property="og:image" content="' . esc_url(get_stylesheet_directory_uri() . '/images/yoga-share.jpg') . '">' . "\n";
     }
 
     // Ближайшая среда 19:30 по Киеву — startDate; повтор каждую неделю — eventSchedule.
@@ -138,7 +177,7 @@ add_action('wp_head', function () {
         '@type'               => 'Event',
         'name'                => $yoga['name'],
         'description'         => wy_yoga_description(),
-        'image'               => array_values(array_filter([$yoga['wide'], $yoga['poster']])),
+        'image'               => [get_stylesheet_directory_uri() . '/images/yoga-share.jpg', $yoga['poster']],
         'url'                 => $yoga['url'],
         'startDate'           => $next->format('c'),
         'eventStatus'         => 'https://schema.org/EventScheduled',
