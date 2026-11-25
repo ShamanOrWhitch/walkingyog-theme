@@ -24,7 +24,7 @@ function wy_lab_info() {
         'zones'  => [
             'gameplay' => [
                 'title' => 'Gameplay',
-                'text'  => 'Мои игры и моды: BCM4SA, Fallout 4, Project Zomboid',
+                'text'  => 'Мои игры и моды: BCM4SA, два радио для Fallout 4, Project Zomboid',
                 'url'   => home_url('/creative-lab/gameplay/'),
                 'clip'  => '',
                 'pos'   => 'tl',
@@ -62,7 +62,8 @@ function wy_lab_sections() {
             'lead'   => 'Игры, которые я делаю, и моды, которые я выпускаю.',
             'cards'  => [
                 ['title' => 'BCM4SA', 'text' => 'Best Crew Missions 4 Star Atlas — космический симулятор и мини-игры.', 'url' => home_url('/bcm4sa/')],
-                ['title' => 'Fallout 4 — Радио Jah Bless', 'text' => 'Радио с живым ведущим: Roots Reggae, Dub, притчи. Около 19 часов эфира.', 'url' => home_url('/creative-lab/gameplay/fallout-4-jah-bless/')],
+                ['title' => 'Fallout 4 — Радио Jah Bless', 'text' => 'Радио с живым ведущим: Roots Reggae, Dub, притчи. Full Edition, 19+ часов эфира.', 'url' => home_url('/creative-lab/gameplay/fallout-4-jah-bless/')],
+                ['title' => 'Fallout 4 — ShamanICall / Зов шамана', 'text' => 'Второе радио: шаманские эхо, притчи и звуки вокруг. #Zen #Koan #Meditation.', 'url' => home_url('/creative-lab/gameplay/fallout-4-shamanicall/')],
                 ['title' => 'Project Zomboid', 'text' => 'Мои моды для Project Zomboid.', 'url' => ''],
             ],
         ],
@@ -92,7 +93,7 @@ function wy_lab_sections() {
 /* Страницы разделов создаются один раз, когда админ откроет wp-admin.
  * Удалённую потом страницу заново не создаём. */
 add_action('admin_init', function () {
-    if (get_option('wy_lab_pages_v1') || !current_user_can('publish_pages')) {
+    if (get_option('wy_lab_pages_v2') || !current_user_can('publish_pages')) {
         return;
     }
     $lab = get_page_by_path('creative-lab');
@@ -121,8 +122,9 @@ add_action('admin_init', function () {
     $make('music', 'Музыка', $lab->ID, 'page-lab-section.php');
     if ($gameplay && !is_wp_error($gameplay)) {
         $make('fallout-4-jah-bless', 'Fallout 4 — Радио Jah Bless', $gameplay, 'page-mod.php');
+        $make('fallout-4-shamanicall', 'Fallout 4 — ShamanICall / Зов шамана', $gameplay, 'page-mod.php');
     }
-    update_option('wy_lab_pages_v1', 1, false);
+    update_option('wy_lab_pages_v2', 1, false);
 });
 
 /* Магический переход на всём сайте: ссылки в лабораторию и её разделы

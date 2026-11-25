@@ -22,7 +22,9 @@ if (have_posts()) {
             <?php
             $raw = get_post_field('post_content', get_the_ID());
             if (trim(wp_strip_all_tags($raw)) === '') {
-                get_template_part('template-parts/mod-jah-bless');
+                // какой мод — по адресу страницы
+                $slug = get_post_field('post_name', get_the_ID());
+                get_template_part(strpos($slug, 'shaman') !== false ? 'template-parts/mod-shamanicall' : 'template-parts/mod-jah-bless');
             } else {
                 the_content();
             }

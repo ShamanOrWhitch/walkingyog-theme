@@ -17,7 +17,6 @@ $downloads = [
     ['Bethesda.net', 'Jah Bless Reggae Radio — Full Edition', 'https://creations.bethesda.net/en/fallout4/details/302db235-4da2-4979-8778-5538afc87815/Jah_Bless_Reggae_Radio__Full_Edition_Fallout_4'],
     ['Google Drive', 'Full Edition, 700+ МБ, зеркало', 'https://drive.google.com/file/d/1N19YL4fmyLp1xQn7GOPwZMPl_6s3gMhY/view?usp=drive_link'],
     ['Яндекс Диск', 'Full Edition, зеркало', 'https://disk.yandex.ru/d/ucldnOOj-3XTnw'],
-    ['Nexus Mods', 'страница автора JahShaman', 'https://www.nexusmods.com/fallout4/mods/79253'],
 ];
 $downloads = array_values(array_filter($downloads, static function ($d) { return $d[2] !== ''; }));
 
@@ -60,30 +59,33 @@ $videos = [
     </div>
 </div>
 
-<h2>Что нового</h2>
-<p>Ребалансировал второе радио — <strong>ShamanICall</strong>.</p>
-<p>Предупреждаю: при прослушивании возможны эмоциональные всплески смеха, рекомендация — отпускать.</p>
-<p>Обновление 26.09.24: перезалил (17 трек), лучше везде перезакачать. Плюс несколько новых обновлений Jah Bless.</p>
-<p>Любителям саундтрека Невады Country Roads — «West JahMaker» Ж8=D понравится )) Медитация, кому сказать: «Как дела?»</p>
-<p>Берегите ушки: поднял звук на 4 dB. Тесты — <a href="https://www.twitch.tv/walkingyog" target="_blank" rel="noopener">на Твиче</a>.</p>
-<p>Ещё появилось радио <strong>Wisdom</strong> — с включением разгадываю головоломку CK. Может, есть идеи?</p>
-<p>Для тех, кто успел скачать версию JahBlessRadio 1.0b: <em>Automatron EyeBot Companions (v1.6a)</em> пока без изменений. Это отдельный компаньон, совместимый с радио: бот создаётся на станке роботов.</p>
-<p>Качество 96 кб, расширение xwm внутри, оптимизировано под Пип-бой.</p>
+<section class="wy-mod__block">
+    <h2>Что нового</h2>
+    <a class="wy-mod__pic wy-mod__pic--right" href="<?php echo esc_url($up . '2024/09/Sweetness.jpg'); ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url($up . '2024/09/Sweetness.jpg'); ?>" alt="It’s 420 Somewhere" width="1024" height="1024" loading="lazy"></a>
+    <p>Ребалансировал второе радио — <a href="<?php echo esc_url(home_url('/creative-lab/gameplay/fallout-4-shamanicall/')); ?>"><strong>ShamanICall / Зов шамана</strong></a>.</p>
+    <p>Предупреждаю: при прослушивании возможны эмоциональные всплески смеха, рекомендация — отпускать.</p>
+    <p>Обновление 26.09.24: перезалил (17 трек), лучше везде перезакачать. Плюс несколько новых обновлений Jah Bless.</p>
+    <p>Любителям саундтрека Невады Country Roads — «West JahMaker» Ж8=D понравится )) Медитация, кому сказать: «Как дела?»</p>
+    <p>Берегите ушки: поднял звук на 4 dB. Тесты — <a href="https://www.twitch.tv/walkingyog" target="_blank" rel="noopener">на Твиче</a>.</p>
+    <p>Ещё появилось радио <strong>Wisdom</strong> — с включением разгадываю головоломку CK. Может, есть идеи?</p>
+</section>
 
-<figure class="wy-mod__pics">
-    <img src="<?php echo esc_url($up . '2024/09/Sweetness.jpg'); ?>" alt="" loading="lazy">
-    <img src="<?php echo esc_url($up . '2024/08/photo_2024-08-22_20-09-56.jpg'); ?>" alt="" loading="lazy">
-    <img src="<?php echo esc_url($up . '2024/04/420.jpg'); ?>" alt="" loading="lazy">
-</figure>
+<section class="wy-mod__block">
+    <a class="wy-mod__pic wy-mod__pic--left" href="<?php echo esc_url($up . '2024/08/photo_2024-08-22_20-09-56.jpg'); ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url($up . '2024/08/photo_2024-08-22_20-09-56.jpg'); ?>" alt="История регги: от Mento и Ska до Dub и Roots" width="970" height="1280" loading="lazy"></a>
+    <p>Для тех, кто успел скачать версию JahBlessRadio 1.0b: <em>Automatron EyeBot Companions (v1.6a)</em> пока без изменений. Это отдельный компаньон, совместимый с радио: бот создаётся на станке роботов.</p>
+    <p>Работает и с новой версией Fallout 4, и со старой. Качество 96 кб, расширение xwm внутри, оптимизировано под Пип-бой. <strong>Частота 101,55.</strong></p>
+    <p class="wy-mod__note">Используются сторонние треки — только для частного некоммерческого использования. Babylon control possible )</p>
+    <p class="wy-mod__note">Файл в папке постоянно обновляю: смотри размер — если стал больше, значит, добавилось вкусного звуко-веса. По ссылкам расшарена папка, в которую я перезаписываю архив JahBlessRadio.7z, чтобы путь не менялся при каждом обновлении.</p>
 
-<p class="wy-mod__note">Используются сторонние треки — только для частного некоммерческого использования. Babylon control possible )</p>
-<p class="wy-mod__note">Файл в папке постоянно обновляю: смотри размер — если стал больше, значит, добавилось вкусного звуко-веса. По ссылкам расшарена папка, в которую я перезаписываю архив JahBlessRadio.7z, чтобы путь не менялся при каждом обновлении.</p>
 
-<h2>Установка</h2>
-<ol>
-    <li>Скачать архив 7z и установить через менеджер модов, активировать. Или распаковать в папку Data и подключить в плагинах <code>JahBlessRadio.esp</code>.</li>
-    <li><em>Automatron EyeBot Companions (v1.6a)</em> подключается до радио — тогда текущее радио в верстаке роботов будет Jah Bless. Внутри мода есть скрипт для Глазобота на нужную частоту.</li>
-</ol>
+    <h2>Установка</h2>
+    <ol>
+        <li>Скачать архив 7z и установить через менеджер модов, активировать. Или распаковать в папку Data и подключить в плагинах <code>JahBlessRadio.esp</code>.</li>
+        <li><em>Automatron EyeBot Companions (v1.6a)</em> подключается до радио — тогда текущее радио в верстаке роботов будет Jah Bless. Внутри мода есть скрипт для Глазобота на нужную частоту.</li>
+    </ol>
+</section>
+
+<a class="wy-mod__pic wy-mod__pic--wide" href="<?php echo esc_url($up . '2024/04/420.jpg'); ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url($up . '2024/04/420.jpg'); ?>" alt="4:20 · 2024" width="1280" height="528" loading="lazy"></a>
 
 <h2>Если ничего не звучит</h2>
 <p>Обычно у всех всё нормально даже без FOSE. Если ничего не звучит — надо подождать… Если не помогло:</p>
@@ -111,7 +113,6 @@ $videos = [
 <h2>Отзывы и обсуждение</h2>
 <p>Отзывы игроков живут на страницах, где мод опубликован, — переносить чужие комментарии сюда не будем:</p>
 <ul>
-    <li><a href="https://www.nexusmods.com/fallout4/mods/79253" target="_blank" rel="noopener">Nexus Mods — страница мода и комментарии</a></li>
     <li><a href="https://gamer-mods.ru/load/fallout_4/zvuki/radio_jah_bless/145-1-0-15733" target="_blank" rel="noopener">Gamer-mods — оригинальная страница и 45 комментариев</a> (в Украине сайт закрыт)</li>
     <li><a href="https://web.archive.org/web/2026/https://gamer-mods.ru/load/fallout_4/zvuki/radio_jah_bless/145-1-0-15733" target="_blank" rel="noopener">Копия страницы gamer-mods в веб-архиве</a> — открывается везде</li>
 </ul>
@@ -119,6 +120,8 @@ $videos = [
 <script>
 /* Видео грузится только по нажатию: страница остаётся лёгкой. */
 (function () {
+  if (window.__wyYt) return;
+  window.__wyYt = 1;
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".wy-yt");
     if (!b) return;
