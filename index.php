@@ -74,12 +74,11 @@ get_header();
 </style>
 
 <?php
-// Подключение библиотек (если у темы нет enqueue — подключаем явно здесь)
-// Если у тебя уже загружены эти скрипты глобально — можно убрать эти теги.
+// three.min.js и gsap.min.js больше не грузятся сразу: homeDissolve.js подгружает их
+// сам, только когда выпал фрактальный разлёт (мощный компьютер). Остальные переходы — CSS.
+$wy_js = esc_url( get_template_directory_uri() ) . '/js/';
 ?>
-<script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/three.min.js"></script>
-<script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/gsap.min.js"></script>
-<script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/homeDissolve.js"></script>
+<script src="<?php echo $wy_js; ?>homeDissolve.js?ver=2"></script>
 <script>
 (function(){
   var videos = [
@@ -90,7 +89,11 @@ get_header();
     "https://walkingyog.com/wp-content/uploads/2025/12/12071.mp4"
   ];
   if (window.WY_HomeDissolve_Start) {
-    window.WY_HomeDissolve_Start({ canvasId: "dissolve-canvas", videos: videos });
+    window.WY_HomeDissolve_Start({
+      canvasId: "dissolve-canvas",
+      videos: videos,
+      libs: { three: "<?php echo $wy_js; ?>three.min.js", gsap: "<?php echo $wy_js; ?>gsap.min.js" }
+    });
   }
   window.showTrailer = function(){
     var trailer = document.getElementById('trailer');
