@@ -98,3 +98,8 @@ if (file_exists(get_stylesheet_directory() . '/inc/yoga.php')) {
 if (file_exists(get_stylesheet_directory() . '/inc/lab.php')) {
     require_once get_stylesheet_directory() . '/inc/lab.php';
 }
+
+/* Главное меню: только Yoga class, BCM4SA, Creative Lab, Jah Tales — inc/menu.php */
+if (file_exists(get_stylesheet_directory() . '/inc/menu.php')) {
+    require_once get_stylesheet_directory() . '/inc/menu.php';
+}
