@@ -577,3 +577,128 @@ a.wy-labsec__card:focus-visible {
 .wy-portal.is-waiting .wy-portal__wait {
   opacity: 1;
 }
+
+/* ---------- Страница мода Jah Bless (template-parts/mod-jah-bless.php) ---------- */
+.wy-mod__hero {
+  display: grid;
+  grid-template-columns: minmax(200px, 340px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 1100px;
+  margin-bottom: 18px;
+}
+.wy-mod__cover {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 0 30px rgba(120, 220, 80, .25);
+}
+.wy-mod__lead {
+  font-size: 1.1rem;
+}
+.wy-mod__facts {
+  padding-left: 18px;
+  line-height: 1.6;
+}
+.wy-mod__downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.wy-mod__dl {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #3fae2a;
+  color: #08140a !important;
+  text-decoration: none;
+  font-weight: 700;
+}
+.wy-mod__dl:nth-child(n+2) {
+  background: transparent;
+  color: #8fe07a !important;
+  border: 1px solid #3fae2a;
+}
+.wy-mod__dl:hover,
+.wy-mod__dl:focus-visible {
+  filter: brightness(1.12);
+  text-decoration: none;
+}
+.wy-mod__dl-note {
+  font-weight: 400;
+  font-size: .8rem;
+  opacity: .8;
+}
+.wy-mod__pics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  max-width: 1100px;
+  margin: 16px 0;
+}
+.wy-mod__pics img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.wy-mod__note {
+  opacity: .8;
+  font-size: .95rem;
+}
+.wy-mod__videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  max-width: 1100px;
+}
+.wy-mod__video {
+  margin: 0;
+}
+.wy-mod__video figcaption {
+  margin-top: 6px;
+  font-size: .9rem;
+  opacity: .85;
+}
+.wy-yt,
+.wy-yt__frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+}
+.wy-yt {
+  position: relative;
+  padding: 0;
+  background: #111 center / cover no-repeat;
+  cursor: pointer;
+}
+.wy-yt__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  border-radius: 10px;
+  background: rgba(220, 0, 0, .85);
+  color: #fff;
+  font-size: 20px;
+  line-height: 40px;
+  text-align: center;
+}
+.wy-yt:hover .wy-yt__play,
+.wy-yt:focus-visible .wy-yt__play {
+  background: #f00;
+}
+@media (max-width: 720px) {
+  .wy-mod__hero {
+    grid-template-columns: 1fr;
+  }
+  .wy-mod__cover {
+    max-width: 420px;
+  }
+}
