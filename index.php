@@ -92,8 +92,8 @@ get_header();
 // сам, только когда выпал фрактальный разлёт (мощный компьютер). Остальные переходы — CSS.
 $wy_js = esc_url( get_template_directory_uri() ) . '/js/';
 ?>
-<script src="<?php echo $wy_js; ?>homeDissolve.js?ver=3"></script>
-<script src="<?php echo $wy_js; ?>homeModes.js?ver=1"></script>
+<script src="<?php echo $wy_js; ?>homeDissolve.js?ver=4"></script>
+<script src="<?php echo $wy_js; ?>homeModes.js?ver=2"></script>
 <script>
 (function(){
   var videos = [

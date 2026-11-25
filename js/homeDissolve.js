@@ -214,7 +214,8 @@
     var paused = false;   // лёгкий вид главной: ролики стоят, переходов нет
 
     function fitLayers() {
-      var r = container.getBoundingClientRect();
+      // clientWidth/Height — без transform: во время поворота рамки rect врёт
+      var r = { width: container.clientWidth, height: container.clientHeight };
       var aspect = r.width / Math.max(1, r.height);
       var w = PLANE_W / (VIS_H * aspect) * 100;
       var h = PLANE_H / VIS_H * 100;
@@ -374,7 +375,7 @@
 
     function runFractal(curSlot, nextSlot) {
       return ensureFractal().then(function (f) {
-        var rect = container.getBoundingClientRect();
+        var rect = { width: container.clientWidth, height: container.clientHeight };
         var dprCap = fxQuality === 0 ? profile.pixelRatioCap : 1;
         f.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
         f.renderer.setSize(Math.max(1, rect.width), Math.max(1, rect.height), false);
