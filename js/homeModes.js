@@ -8,6 +8,8 @@
  *         подсветка из цветов кадра (крошечный холст 32×18, без второго видео);
  * light — без видео: ролики не скачиваются, страница сразу с контентом.
  *
+ * Поворот телефона набок сам включает 16:9, обратно — возвращает прежний вид.
+ * На компьютере по умолчанию остаётся вертикальная «Полная».
  * Переключение: свайп по видео влево/вправо (палец или мышь), кнопки внизу
  * слева. Вертикальная прокрутка страницы свайпом не мешает. Выбор запоминается
  * в браузере гостя. Начальный вид ставит inline-скрипт в index.php.
@@ -86,13 +88,33 @@
       });
     }
 
-    function set(m) {
+    var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    // «Поворот» кадра при смене 9:16 ↔ 16:9: контейнер разворачивается на 90°.
+    function turn(from, to) {
+      if (reduced || typeof box.animate !== "function") return;
+      var toWide = to === "wide", fromWide = from === "wide";
+      if (toWide === fromWide || from === "light" || to === "light") return;
+      var deg = toWide ? -90 : 90;
+      box.animate([
+        { transform: "translate(-50%,-50%) rotate(" + deg + "deg) scale(.6)", opacity: 0.4 },
+        { transform: "translate(-50%,-50%) rotate(0deg) scale(1)", opacity: 1 }
+      ], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
+    }
+
+    // save = false — смена от поворота телефона: выбор гостя не перезаписываем.
+    function set(m, save) {
       if (MODES.indexOf(m) < 0 || m === mode) return;
+      var from = mode;
       html.classList.remove("wy-mode-" + mode);
       mode = m;
       window.WY_HOME_MODE = m;
       html.classList.add("wy-mode-" + m);
-      try { localStorage.setItem(KEY, m); } catch (e) {}
+      if (save !== false) {
+        try { localStorage.setItem(KEY, m); } catch (e) {}
+        rotated = false;
+      }
+      turn(from, m);
 
       if (m === "light") {
         if (window.wy_home_pause) window.wy_home_pause();
@@ -135,6 +157,25 @@
     }
     swipeable(box);
     swipeable(bar);
+
+    // ---- поворот телефона/планшета: лёг набок — 16:9, встал обратно — прежний вид ----
+    // На компьютере ничего само не меняется: по умолчанию остаётся вертикальная «Полная».
+    var rotated = false, before = mode;
+    var landscape = window.matchMedia && window.matchMedia("(orientation: landscape) and (max-height: 600px) and (pointer: coarse)");
+    function onTurn() {
+      if (!landscape) return;
+      if (landscape.matches) {
+        if (mode === "full") { before = mode; rotated = true; set("wide", false); }
+      } else if (rotated) {
+        rotated = false;
+        set(before, false);
+      }
+    }
+    if (landscape) {
+      if (landscape.addEventListener) landscape.addEventListener("change", onTurn);
+      else if (landscape.addListener) landscape.addListener(onTurn);
+      onTurn();
+    }
 
     paint();
   }

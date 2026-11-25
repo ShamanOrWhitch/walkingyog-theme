@@ -288,3 +288,12 @@ html.wy-mode-light .site-content {
 .wy-modes__toast.is-on {
   opacity: 1;
 }
+/* телефон набок: 16:9 почти во весь экран */
+@media (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
+  html.wy-mode-wide {
+    --wy-wide-w: min(calc(100vw - 16px), calc((100vh - 16px) * 16 / 9));
+  }
+  html.wy-mode-wide .site-content {
+    margin-top: calc(100vh - 72px);
+  }
+}
