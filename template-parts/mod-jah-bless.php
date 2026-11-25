@@ -62,7 +62,7 @@ $videos = [
 <section class="wy-mod__block">
     <h2>Что нового</h2>
     <a class="wy-mod__pic wy-mod__pic--right" href="<?php echo esc_url($up . '2024/09/Sweetness.jpg'); ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url($up . '2024/09/Sweetness.jpg'); ?>" alt="It’s 420 Somewhere" width="1024" height="1024" loading="lazy"></a>
-    <p>Ребалансировал второе радио — <a href="<?php echo esc_url(home_url('/creative-lab/gameplay/fallout-4-shamanicall/')); ?>"><strong>ShamanICall / Зов шамана</strong></a>.</p>
+    <p>Ребалансировал второе радио — <a href="<?php echo esc_url(home_url('/creative-lab/gameplay/fallout-4/shamanicall/')); ?>"><strong>ShamanICall / Зов шамана</strong></a>.</p>
     <p>Предупреждаю: при прослушивании возможны эмоциональные всплески смеха, рекомендация — отпускать.</p>
     <p>Обновление 26.09.24: перезалил (17 трек), лучше везде перезакачать. Плюс несколько новых обновлений Jah Bless.</p>
     <p>Любителям саундтрека Невады Country Roads — «West JahMaker» Ж8=D понравится )) Медитация, кому сказать: «Как дела?»</p>

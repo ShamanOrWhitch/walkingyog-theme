@@ -16,13 +16,14 @@ $lab      = wy_lab_info();
 $sections = wy_lab_sections();
 $slug     = get_post_field('post_name', get_queried_object_id());
 $section  = $sections[$slug] ?? null;
-$zone     = $lab['zones'][$slug] ?? null;
+$zone     = $lab['zones'][$section['zone'] ?? $slug] ?? null;
+$back     = $section['parent'] ?? [$lab['title'], home_url('/creative-lab/')];
 ?>
 <article class="wy-sheet wy-labsec" style="--wy-lab-img:url('<?php echo esc_url($lab['image']); ?>')">
     <?php if ($zone) : ?>
         <div class="wy-labsec__art wy-lab__zone--<?php echo esc_attr($zone['pos']); ?>" aria-hidden="true"></div>
     <?php endif; ?>
-    <p class="wy-labsec__back"><a href="<?php echo esc_url(home_url('/creative-lab/')); ?>">← <?php echo esc_html($lab['title']); ?></a></p>
+    <p class="wy-labsec__back"><a href="<?php echo esc_url($back[1]); ?>">← <?php echo esc_html($back[0]); ?></a></p>
     <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
         <?php if ($section) : ?><p class="wy-mod__kicker"><?php echo esc_html($section['kicker']); ?></p><?php endif; ?>
         <h1 class="wy-sheet__title"><?php the_title(); ?></h1>

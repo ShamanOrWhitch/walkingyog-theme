@@ -17,14 +17,19 @@ if (have_posts()) {
     while (have_posts()) {
         the_post();
         ?>
+        <?php $parent = wp_get_post_parent_id(get_the_ID()); if ($parent) : ?>
+            <p class="wy-labsec__back"><a href="<?php echo esc_url(get_permalink($parent)); ?>">← <?php echo esc_html(get_the_title($parent)); ?></a></p>
+        <?php endif; ?>
         <h1 class="wy-sheet__title"><?php the_title(); ?></h1>
         <div class="wy-sheet__content">
             <?php
             $raw = get_post_field('post_content', get_the_ID());
             if (trim(wp_strip_all_tags($raw)) === '') {
-                // какой мод — по адресу страницы
+                // какой мод — по адресу страницы: template-parts/mod-<slug>.php
                 $slug = get_post_field('post_name', get_the_ID());
-                get_template_part(strpos($slug, 'shaman') !== false ? 'template-parts/mod-shamanicall' : 'template-parts/mod-jah-bless');
+                $slug = preg_replace('/^fallout-4-/', '', $slug);   // старые адреса
+                $part = locate_template('template-parts/mod-' . $slug . '.php') ? $slug : 'jah-bless';
+                get_template_part('template-parts/mod-' . $part);
             } else {
                 the_content();
             }

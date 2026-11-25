@@ -748,3 +748,33 @@ a.wy-labsec__card:focus-visible {
     max-width: 420px;
   }
 }
+
+/* страница мода без обложки (SaveNameFix) */
+.wy-mod__hero--text {
+  grid-template-columns: 1fr;
+  max-width: 900px;
+}
+.wy-mod__rename {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+.wy-mod__rename p {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+.wy-mod__beta {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f0b23a;
+  color: #1a1208;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.wy-mod__cover[width="256"] {
+  max-width: 256px;
+  image-rendering: auto;
+}

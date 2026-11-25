@@ -24,7 +24,7 @@ function wy_lab_info() {
         'zones'  => [
             'gameplay' => [
                 'title' => 'Gameplay',
-                'text'  => 'Мои игры и моды: BCM4SA, два радио для Fallout 4, Project Zomboid',
+                'text'  => 'BCM4SA и моды для Fallout 4 и Project Zomboid',
                 'url'   => home_url('/creative-lab/gameplay/'),
                 'clip'  => '',
                 'pos'   => 'tl',
@@ -60,11 +60,32 @@ function wy_lab_sections() {
         'gameplay' => [
             'kicker' => 'Gameplay',
             'lead'   => 'Игры, которые я делаю, и моды, которые я выпускаю.',
+            // section — у карточки есть своя страница-раздел с модами (ветка в меню)
             'cards'  => [
                 ['title' => 'BCM4SA', 'text' => 'Best Crew Missions 4 Star Atlas — космический симулятор и мини-игры.', 'url' => home_url('/bcm4sa/')],
-                ['title' => 'Fallout 4 — Радио Jah Bless', 'text' => 'Радио с живым ведущим: Roots Reggae, Dub, притчи. Full Edition, 19+ часов эфира.', 'url' => home_url('/creative-lab/gameplay/fallout-4-jah-bless/')],
-                ['title' => 'Fallout 4 — ShamanICall / Зов шамана', 'text' => 'Второе радио: шаманские эхо, притчи и звуки вокруг. #Zen #Koan #Meditation.', 'url' => home_url('/creative-lab/gameplay/fallout-4-shamanicall/')],
-                ['title' => 'Project Zomboid', 'text' => 'Мои моды для Project Zomboid.', 'url' => ''],
+                ['title' => 'Fallout 4', 'text' => 'Два радио и патч сохранений.', 'url' => home_url('/creative-lab/gameplay/fallout-4/'), 'section' => 'fallout-4'],
+                ['title' => 'Project Zomboid', 'text' => 'Музыка Jah People в мире зомби.', 'url' => home_url('/creative-lab/gameplay/project-zomboid/'), 'section' => 'project-zomboid'],
+            ],
+        ],
+        // разделы игр: родитель — Gameplay, картинка — угол Gameplay
+        'fallout-4' => [
+            'kicker' => 'Gameplay · Fallout 4',
+            'lead'   => 'Мои моды для Fallout 4: два радио и патч, который чинит вылеты из-за имён сохранений.',
+            'zone'   => 'gameplay',
+            'parent' => ['Gameplay', home_url('/creative-lab/gameplay/')],
+            'cards'  => [
+                ['title' => 'Радио Jah Bless', 'text' => 'Живой ведущий, Roots Reggae, Dub, притчи. Full Edition, 19+ часов.', 'url' => home_url('/creative-lab/gameplay/fallout-4/jah-bless/')],
+                ['title' => 'ShamanICall / Зов шамана', 'text' => 'Второе радио: шаманские эхо, притчи и звуки вокруг.', 'url' => home_url('/creative-lab/gameplay/fallout-4/shamanicall/')],
+                ['title' => 'SaveNameFix', 'text' => 'Патч F4SE: короткие имена сохранений, без вылетов. В тесте.', 'url' => home_url('/creative-lab/gameplay/fallout-4/savenamefix/')],
+            ],
+        ],
+        'project-zomboid' => [
+            'kicker' => 'Gameplay · Project Zomboid',
+            'lead'   => 'Мои моды для Project Zomboid.',
+            'zone'   => 'gameplay',
+            'parent' => ['Gameplay', home_url('/creative-lab/gameplay/')],
+            'cards'  => [
+                ['title' => 'Jah People True Music v2', 'text' => 'Сказки, притчи, Dub, Ambient, Reggae, мантры — на радио и кассетах.', 'url' => home_url('/creative-lab/gameplay/project-zomboid/jah-people-true-music/')],
             ],
         ],
         'dance' => [
@@ -93,7 +114,7 @@ function wy_lab_sections() {
 /* Страницы разделов создаются один раз, когда админ откроет wp-admin.
  * Удалённую потом страницу заново не создаём. */
 add_action('admin_init', function () {
-    if (get_option('wy_lab_pages_v2') || !current_user_can('publish_pages')) {
+    if (get_option('wy_lab_pages_v3') || !current_user_can('publish_pages')) {
         return;
     }
     $lab = get_page_by_path('creative-lab');
@@ -121,10 +142,25 @@ add_action('admin_init', function () {
     $make('dance', 'Танцы', $lab->ID, 'page-lab-section.php');
     $make('music', 'Музыка', $lab->ID, 'page-lab-section.php');
     if ($gameplay && !is_wp_error($gameplay)) {
-        $make('fallout-4-jah-bless', 'Fallout 4 — Радио Jah Bless', $gameplay, 'page-mod.php');
-        $make('fallout-4-shamanicall', 'Fallout 4 — ShamanICall / Зов шамана', $gameplay, 'page-mod.php');
+        $fo4 = $make('fallout-4', 'Fallout 4', $gameplay, 'page-lab-section.php');
+        $pz  = $make('project-zomboid', 'Project Zomboid', $gameplay, 'page-lab-section.php');
+        if ($fo4 && !is_wp_error($fo4)) {
+            // страницы модов из прошлой раскладки (прямо в Gameplay) переносим в Fallout 4
+            foreach (['fallout-4-jah-bless' => 'jah-bless', 'fallout-4-shamanicall' => 'shamanicall'] as $old => $new) {
+                $p = get_page_by_path(get_page_uri($gameplay) . '/' . $old);
+                if ($p && !get_page_by_path(get_page_uri($fo4) . '/' . $new)) {
+                    wp_update_post(['ID' => $p->ID, 'post_parent' => $fo4, 'post_name' => $new]);
+                }
+            }
+            $make('jah-bless', 'Радио Jah Bless', $fo4, 'page-mod.php');
+            $make('shamanicall', 'ShamanICall / Зов шамана', $fo4, 'page-mod.php');
+            $make('savenamefix', 'SaveNameFix — вылеты из-за имён сохранений', $fo4, 'page-mod.php');
+        }
+        if ($pz && !is_wp_error($pz)) {
+            $make('jah-people-true-music', 'Jah People True Music v2', $pz, 'page-mod.php');
+        }
     }
-    update_option('wy_lab_pages_v2', 1, false);
+    update_option('wy_lab_pages_v3', 1, false);
 });
 
 /* Магический переход на всём сайте: ссылки в лабораторию и её разделы
@@ -152,6 +188,17 @@ add_action('wp_enqueue_scripts', function () {
  * наведение раскрывает 4 зоны, наведение на зону — её страницы.
  * Если в админке плагина уже есть пункт со ссылкой на /creative-lab — дерево
  * прикрепляется к нему, второй пункт не добавляется. */
+function wy_lab_tree_node($c, $sections) {
+    $ext  = !empty($c['url']) && strpos($c['url'], home_url()) !== 0;
+    $node = ['title' => $c['title'], 'url' => $c['url'] ?? '', 'new_tab' => $ext ? 1 : 0];
+    if (!empty($c['section']) && !empty($sections[$c['section']]['cards'])) {
+        foreach ($sections[$c['section']]['cards'] as $k) {
+            $node['children'][] = wy_lab_tree_node($k, $sections);
+        }
+    }
+    return $node;
+}
+
 function wy_lab_tree() {
     $lab      = wy_lab_info();
     $sections = wy_lab_sections();
@@ -159,12 +206,7 @@ function wy_lab_tree() {
     foreach ($lab['zones'] as $key => $z) {
         $node = ['title' => $z['title'], 'url' => $z['url'], 'children' => []];
         foreach ($sections[$key]['cards'] ?? [] as $c) {
-            $ext = !empty($c['url']) && strpos($c['url'], home_url()) !== 0;
-            $node['children'][] = [
-                'title'   => $c['title'],
-                'url'     => $c['url'] ?? '',
-                'new_tab' => $ext ? 1 : 0,
-            ];
+            $node['children'][] = wy_lab_tree_node($c, $sections);
         }
         if (!$node['children']) {
             unset($node['children']);

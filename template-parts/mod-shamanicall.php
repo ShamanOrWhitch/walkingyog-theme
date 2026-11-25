@@ -26,7 +26,7 @@ $videos = [
     <div>
         <p class="wy-mod__kicker">Fallout 4 · радио · версия 0.8b · 108 МБ</p>
         <p class="wy-mod__lead">Зов шамана. #Zen #Koan #Meditation — экспериментальные эхо, музыкальные шаманские притчи и звуки вокруг, собранные в коробочку мода.</p>
-        <p>Это второе радио — авторски чистое и самодостаточное, по просьбам слушателей <a href="<?php echo esc_url(home_url('/creative-lab/gameplay/fallout-4-jah-bless/')); ?>">Радио Jah Bless</a>. На этот раз только музыка личного производства, вернее — в обработке то, что звучит вокруг.</p>
+        <p>Это второе радио — авторски чистое и самодостаточное, по просьбам слушателей <a href="<?php echo esc_url(home_url('/creative-lab/gameplay/fallout-4/jah-bless/')); ?>">Радио Jah Bless</a>. На этот раз только музыка личного производства, вернее — в обработке то, что звучит вокруг.</p>
         <ul class="wy-mod__facts">
             <li><strong>Автор:</strong> JahShaman</li>
             <li><strong>Требования:</strong> Fallout 4</li>
