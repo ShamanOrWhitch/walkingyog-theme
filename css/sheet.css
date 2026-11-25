@@ -44,3 +44,76 @@
 body.home .wy-chest {
   display: none;
 }
+
+/* Yoga class page (page-yoga.php) */
+.wy-yoga__grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 360px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  max-width: 1100px;
+}
+.wy-yoga__poster {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 0 30px rgba(255, 200, 80, .22);
+}
+.wy-yoga__when {
+  margin: 4px 0 8px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #f0b23a;
+}
+.wy-yoga__address {
+  font-size: 1.1rem;
+}
+.wy-yoga__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+.wy-yoga__btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #f0b23a;
+  color: #1a1208 !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+.wy-yoga__btn--ghost {
+  background: transparent;
+  color: #f0b23a !important;
+  border: 1px solid #f0b23a;
+}
+.wy-yoga__btn:hover,
+.wy-yoga__btn:focus-visible {
+  filter: brightness(1.1);
+  text-decoration: none;
+}
+.wy-yoga__map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #111;
+}
+.wy-yoga__map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (max-width: 720px) {
+  .wy-yoga__grid {
+    grid-template-columns: 1fr;
+  }
+  .wy-yoga__poster {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}

@@ -87,3 +87,51 @@ add_shortcode('wy_cell', function ($atts, $content = null) {
 add_shortcode('wy_levels', function ($atts, $content = null) {
     return '<div class="wy-levels" data-wy-levels tabindex="0">' . do_shortcode($content) . '</div>';
 });
+
+/*
+ * Yoga class (page-yoga.php).
+ * 1) The /yoga/ page is created once, the first time an admin opens wp-admin.
+ *    If it was deleted later, it is not recreated.
+ * 2) The animated menu plugin (0.5.0+, filter wya_menu_items) gets a
+ *    "Yoga class" item, unless the admin already added one with /yoga in its URL.
+ */
+add_action('admin_init', function () {
+    if (get_option('wy_yoga_page_created') || !current_user_can('publish_pages')) {
+        return;
+    }
+    if (!get_page_by_path('yoga')) {
+        wp_insert_post([
+            'post_type'   => 'page',
+            'post_status' => 'publish',
+            'post_title'  => 'Yoga',
+            'post_name'   => 'yoga',
+            'post_content'=> '',
+        ]);
+    }
+    update_option('wy_yoga_page_created', 1, false);
+});
+
+add_filter('wya_menu_items', function ($items) {
+    $page = get_page_by_path('yoga');
+    if (!$page || $page->post_status !== 'publish') {
+        return $items;
+    }
+    foreach ((array) $items as $item) {
+        if (!empty($item['url']) && stripos($item['url'], '/yoga') !== false) {
+            return $items;
+        }
+    }
+    $items[] = [
+        'title'       => 'Yoga class',
+        'url'         => get_permalink($page),
+        'description' => 'Ср 19:30 · Новобеличи',
+        'icon'        => '',
+        'preview'     => get_stylesheet_directory_uri() . '/images/yoga-bunker.webp',
+        'external'    => 0,
+        'new_tab'     => 0,
+        'enabled'     => 1,
+        'ring'        => 0,
+        'order'       => 999,
+    ];
+    return $items;
+});
