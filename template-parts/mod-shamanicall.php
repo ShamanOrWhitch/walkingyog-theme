@@ -10,7 +10,8 @@ $img = get_stylesheet_directory_uri() . '/images/';
 
 // Порядок = приоритет. Пустая ссылка — кнопка не показывается.
 $downloads = [
-    ['Google Диск', 'ShamanICall, 108 МБ', ''],   // ← вставить ссылку на скачивание
+    ['Bethesda.net', 'ShamanICall — основная', 'https://creations.bethesda.net/en/fallout4/details/a14c4643-8613-48cd-93c7-a00f2deef25d/ShamanICall_____________'],
+    ['Google Диск', 'папка, 108 МБ, зеркало', 'https://drive.google.com/drive/folders/12aHlKcRgb6oVrHH11GslgANexQQK7LMn'],
 ];
 $downloads = array_values(array_filter($downloads, static function ($d) { return $d[2] !== ''; }));
 
