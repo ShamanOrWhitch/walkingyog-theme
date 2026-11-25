@@ -18,6 +18,9 @@ $yoga = wy_yoga_info();
 ?>
 <article class="wy-sheet wy-yoga">
 <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
+    <?php if ($yoga['wide']) : ?>
+        <img class="wy-yoga__hero" src="<?php echo esc_url($yoga['wide']); ?>" alt="Йога в Новобеличах" width="1280" height="720" fetchpriority="high">
+    <?php endif; ?>
     <h1 class="wy-sheet__title"><?php the_title(); ?></h1>
 
     <div class="wy-yoga__grid">

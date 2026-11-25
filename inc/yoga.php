@@ -7,6 +7,12 @@
  */
 defined('ABSPATH') || exit;
 
+function wy_yoga_asset($file) {
+    return file_exists(get_stylesheet_directory() . '/images/' . $file)
+        ? get_stylesheet_directory_uri() . '/images/' . $file
+        : '';
+}
+
 function wy_yoga_info() {
     $query = 'вулиця Олевська 3Г, Київ';
     $page  = get_page_by_path('yoga');
@@ -25,6 +31,9 @@ function wy_yoga_info() {
         'postal'       => '02000',
         'instagram'    => 'https://www.instagram.com/yoga.tribalbunker/',
         'poster'       => get_stylesheet_directory_uri() . '/images/yoga-bunker.webp',
+        // 16:9 шапка страницы и маленькая иконка для меню — появляются, когда файлы загружены
+        'wide'         => wy_yoga_asset('yoga-wide.webp'),
+        'icon'         => wy_yoga_asset('yoga-icon.webp'),
         'map'          => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($query),
         'route'        => 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($query),
         'embed'        => 'https://maps.google.com/maps?q=' . rawurlencode($query) . '&z=16&output=embed',
@@ -77,8 +86,8 @@ add_filter('wya_menu_items', function ($items) {
         'title'       => 'Yoga class',
         'url'         => $yoga['url'],
         'description' => $yoga['when_short'] . ' · Новобеличи',
-        'icon'        => '',
-        'preview'     => $yoga['poster'],
+        'icon'        => $yoga['icon'],
+        'preview'     => $yoga['wide'] ?: $yoga['poster'],
         'external'    => 0,
         'new_tab'     => 0,
         'enabled'     => 1,
@@ -100,7 +109,8 @@ add_filter('rank_math/opengraph/facebook/image', function ($img) {
     if (!wy_is_yoga_page() || $img) {
         return $img;
     }
-    return wy_yoga_info()['poster'];
+    $yoga = wy_yoga_info();
+    return $yoga['wide'] ?: $yoga['poster'];
 });
 
 /* 4) schema.org: еженедельное занятие по адресу — Google понимает «что, где, когда». */
@@ -128,7 +138,7 @@ add_action('wp_head', function () {
         '@type'               => 'Event',
         'name'                => $yoga['name'],
         'description'         => wy_yoga_description(),
-        'image'               => [$yoga['poster']],
+        'image'               => array_values(array_filter([$yoga['wide'], $yoga['poster']])),
         'url'                 => $yoga['url'],
         'startDate'           => $next->format('c'),
         'eventStatus'         => 'https://schema.org/EventScheduled',

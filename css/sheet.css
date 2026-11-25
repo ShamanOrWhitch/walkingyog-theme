@@ -297,3 +297,16 @@ html.wy-mode-light .site-content {
     margin-top: calc(100vh - 72px);
   }
 }
+
+/* Yoga page: 16:9 banner on top (images/yoga-wide.webp) */
+.wy-yoga__hero {
+  display: block;
+  width: 100%;
+  max-width: 1100px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 0 0 20px;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(255, 200, 80, .22);
+}
