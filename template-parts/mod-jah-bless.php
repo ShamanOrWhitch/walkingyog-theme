@@ -14,8 +14,8 @@ $up  = 'https://walkingyog.com/wp-content/uploads/';
 // Порядок = приоритет. Первая кнопка — главная (зелёная).
 // Пустая ссылка — кнопка не показывается.
 $downloads = [
-    ['Bethesda.net', 'Full Edition — основная', ''],   // ← вставить ссылку на Bethesda
-    ['Google Drive', 'Full Edition, 700+ МБ', 'https://drive.google.com/file/d/1N19YL4fmyLp1xQn7GOPwZMPl_6s3gMhY/view?usp=drive_link'],
+    ['Bethesda.net', 'Jah Bless Reggae Radio — Full Edition', 'https://creations.bethesda.net/en/fallout4/details/302db235-4da2-4979-8778-5538afc87815/Jah_Bless_Reggae_Radio__Full_Edition_Fallout_4'],
+    ['Google Drive', 'Full Edition, 700+ МБ, зеркало', 'https://drive.google.com/file/d/1N19YL4fmyLp1xQn7GOPwZMPl_6s3gMhY/view?usp=drive_link'],
     ['Яндекс Диск', 'Full Edition, зеркало', 'https://disk.yandex.ru/d/ucldnOOj-3XTnw'],
     ['Nexus Mods', 'страница автора JahShaman', 'https://www.nexusmods.com/fallout4/mods/79253'],
 ];
