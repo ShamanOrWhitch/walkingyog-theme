@@ -3,6 +3,20 @@
 */
 get_header();
 ?>
+<script>
+/* Вид главной: full — вертикальное видео с эффектами, wide — 16:9 для ПК,
+   light — без видео. Свайп по видео влево/вправо или кнопки внизу (js/homeModes.js).
+   Выбор запоминается; ?mode=light|full|wide в адресе — разово. */
+(function () {
+  var m = "full";
+  try { m = localStorage.getItem("wy_home_mode") || "full"; } catch (e) {}
+  var q = /[?&]mode=(full|wide|light)\b/.exec(location.search);
+  if (q) m = q[1];
+  if (!/^(full|wide|light)$/.test(m)) m = "full";
+  window.WY_HOME_MODE = m;
+  document.documentElement.classList.add("wy-mode-" + m);
+})();
+</script>
 <div id="wy-preloader">
     <img src="https://walkingyog.com/wp-content/uploads/2025/12/downloader.gif" alt="loading">
 </div>
@@ -78,7 +92,8 @@ get_header();
 // сам, только когда выпал фрактальный разлёт (мощный компьютер). Остальные переходы — CSS.
 $wy_js = esc_url( get_template_directory_uri() ) . '/js/';
 ?>
-<script src="<?php echo $wy_js; ?>homeDissolve.js?ver=2"></script>
+<script src="<?php echo $wy_js; ?>homeDissolve.js?ver=3"></script>
+<script src="<?php echo $wy_js; ?>homeModes.js?ver=1"></script>
 <script>
 (function(){
   var videos = [
@@ -88,13 +103,19 @@ $wy_js = esc_url( get_template_directory_uri() ) . '/js/';
     "https://walkingyog.com/wp-content/uploads/2025/11/11271-1.mp4",
     "https://walkingyog.com/wp-content/uploads/2025/12/12071.mp4"
   ];
-  if (window.WY_HomeDissolve_Start) {
+  // В лёгком виде ролики не грузятся вообще; homeModes.js запустит их,
+  // если гость переключится на полный или 16:9.
+  var started = false;
+  window.WY_HomeVideosStart = function () {
+    if (started || !window.WY_HomeDissolve_Start) return;
+    started = true;
     window.WY_HomeDissolve_Start({
       canvasId: "dissolve-canvas",
       videos: videos,
       libs: { three: "<?php echo $wy_js; ?>three.min.js", gsap: "<?php echo $wy_js; ?>gsap.min.js" }
     });
-  }
+  };
+  if (window.WY_HOME_MODE !== "light") window.WY_HomeVideosStart();
   window.showTrailer = function(){
     var trailer = document.getElementById('trailer');
     if(!trailer) return;

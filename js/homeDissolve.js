@@ -211,6 +211,7 @@
     var phase = "boot";
     var lastKind = "";
     var busy = false;
+    var paused = false;   // лёгкий вид главной: ролики стоят, переходов нет
 
     function fitLayers() {
       var r = container.getBoundingClientRect();
@@ -483,7 +484,7 @@
     // ---------- общий цикл ----------
 
     function transition(kind) {
-      if (busy || videos.length < 2) return Promise.resolve(false);
+      if (busy || paused || videos.length < 2) return Promise.resolve(false);
       kind = kind || pickKind();
       var nextIndex = (currentIndex + 1) % videos.length;
       var curSlot = shown, nextSlot = 1 - shown;
@@ -539,6 +540,7 @@
       shown = 0;
       currentIndex = 0;
       phase = "play";
+      if (paused) { try { layers[0].pause(); } catch (e) {} }
       publish();
       ensureSlot(1, 1 % videos.length, true);
 
@@ -580,6 +582,16 @@
         return true;
       });
     };
+    window.wy_home_pause = function () {
+      paused = true;
+      layers.forEach(function (v) { try { v.pause(); } catch (e) {} });
+    };
+    window.wy_home_resume = function () {
+      if (!paused) return;
+      paused = false;
+      if (!busy) play(layers[shown]);
+    };
+    window.wy_home_relayout = fitLayers;
     window.wy_render_profile = profile;
     publish();
   };
