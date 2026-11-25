@@ -1,6 +1,7 @@
 /* WalkingYog — магические переходы между страницами.
  *
- * Ссылка, путь которой начинается с одного из WY_PORTAL.routes[].match,
+ * Ссылка, путь которой начинается с одного из WY_PORTAL.routes[].match
+ * (или равен ему при exact: true),
  * открывается не сразу: поверх страницы играет короткий ролик (без звука),
  * а под ним грузится следующая страница. Ролик подгружается заранее, когда
  * курсор или палец оказывается на ссылке.
@@ -8,6 +9,8 @@
  * Без ролика (сразу переход): клавиши Ctrl/Shift/⌘, ссылка в новой вкладке,
  * «меньше анимации» в системе, вид главной «Лёгкая».
  * Если ролик не начал играть за 0.9 с — показываем прелоадер и уходим.
+ * full: true — ролик играет до конца (вход в Творческую лабораторию: в конце
+ * ролика — её меню), нажатие или Esc пропускают; иначе ~2.6 с.
  */
 (function () {
   "use strict";
@@ -28,7 +31,11 @@
     if (url.origin !== location.origin) return null;
     if (url.pathname === location.pathname && url.search === location.search) return null;
     for (var i = 0; i < routes.length; i++) {
-      if (url.pathname.indexOf(routes[i].match) === 0) return { url: url.href, video: routes[i].video };
+      var r = routes[i], m = r.match;
+      var hit = r.exact
+        ? (url.pathname === m || url.pathname === m.replace(/\/$/, ""))
+        : url.pathname.indexOf(m) === 0;
+      if (hit) return { url: url.href, video: r.video, full: !!r.full };
     }
     return null;
   }
@@ -61,6 +68,7 @@
     layer.className = "wy-portal";
     layer.setAttribute("aria-hidden", "true");
     layer.innerHTML = '<video class="wy-portal__video" muted playsinline preload="auto"></video>' +
+      '<span class="wy-portal__skip">нажми, чтобы пропустить</span>' +
       (cfg.preloader ? '<img class="wy-portal__wait" alt="" src="' + cfg.preloader + '">' : "");
     document.body.appendChild(layer);
     return layer;
@@ -79,12 +87,24 @@
       location.href = r.url;
     }
     box.classList.add("is-on");
+    // пока играет ролик, страница уже грузится
+    var pf = document.createElement("link");
+    pf.rel = "prefetch";
+    pf.href = r.url;
+    document.head.appendChild(pf);
+    if (r.full) {
+      // ролик целиком; нажатие или Esc — пропустить
+      box.classList.add("is-full");
+      box.addEventListener("pointerdown", leave, { once: true });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") leave(); });
+    }
     v.src = r.video;
     var started = false;
     v.addEventListener("playing", function () {
       started = true;
       box.classList.add("is-playing");
-      setTimeout(leave, MAX_MS);
+      if (!r.full) setTimeout(leave, MAX_MS);
+      else setTimeout(leave, 12000);   // страховка, если «ended» не придёт
     }, { once: true });
     v.addEventListener("ended", leave, { once: true });
     v.addEventListener("error", leave, { once: true });

@@ -139,8 +139,64 @@ add_action('wp_enqueue_scripts', function () {
     wp_localize_script('wy-portal', 'WY_PORTAL', [
         'routes' => [
             // путь ссылки (начало) => ролик перехода
+            // вход в саму лабораторию: ролик целиком, в его конце — меню лаборатории
+            ['match' => '/creative-lab/', 'exact' => true, 'full' => true, 'video' => $lab['portal']],
+            // разделы лаборатории: короткий кусок портала
             ['match' => '/creative-lab', 'video' => $lab['portal']],
         ],
         'preloader' => 'https://walkingyog.com/wp-content/uploads/2025/12/downloader.gif',
     ]);
+}, 20);
+
+/* Пункт «Creative Lab» в анимированном меню с деревом веток (плагин 0.6.0+):
+ * наведение раскрывает 4 зоны, наведение на зону — её страницы.
+ * Если в админке плагина уже есть пункт со ссылкой на /creative-lab — дерево
+ * прикрепляется к нему, второй пункт не добавляется. */
+function wy_lab_tree() {
+    $lab      = wy_lab_info();
+    $sections = wy_lab_sections();
+    $tree     = [];
+    foreach ($lab['zones'] as $key => $z) {
+        $node = ['title' => $z['title'], 'url' => $z['url'], 'children' => []];
+        foreach ($sections[$key]['cards'] ?? [] as $c) {
+            $ext = !empty($c['url']) && strpos($c['url'], home_url()) !== 0;
+            $node['children'][] = [
+                'title'   => $c['title'],
+                'url'     => $c['url'] ?? '',
+                'new_tab' => $ext ? 1 : 0,
+            ];
+        }
+        if (!$node['children']) {
+            unset($node['children']);
+        }
+        $tree[] = $node;
+    }
+    return $tree;
+}
+
+add_filter('wya_menu_items', function ($items) {
+    $lab  = wy_lab_info();
+    $tree = wy_lab_tree();
+    foreach ((array) $items as $i => $item) {
+        if (!empty($item['url']) && stripos($item['url'], '/creative-lab') !== false) {
+            if (empty($items[$i]['children'])) {
+                $items[$i]['children'] = $tree;
+            }
+            return $items;
+        }
+    }
+    $items[] = [
+        'title'       => 'Creative Lab',
+        'url'         => home_url('/creative-lab/'),
+        'description' => 'игры · танцы · музыка · сказки',
+        'icon'        => '',
+        'preview'     => $lab['image'],
+        'external'    => 0,
+        'new_tab'     => 0,
+        'enabled'     => 1,
+        'ring'        => 0,
+        'order'       => 998,
+        'children'    => $tree,
+    ];
+    return $items;
 }, 20);
