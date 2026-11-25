@@ -92,8 +92,8 @@ get_header();
 // сам, только когда выпал фрактальный разлёт (мощный компьютер). Остальные переходы — CSS.
 $wy_js = esc_url( get_template_directory_uri() ) . '/js/';
 ?>
-<script src="<?php echo $wy_js; ?>homeDissolve.js?ver=4"></script>
-<script src="<?php echo $wy_js; ?>homeModes.js?ver=2"></script>
+<script src="<?php echo $wy_js; ?>homeDissolve.js?ver=5"></script>
+<script src="<?php echo $wy_js; ?>homeModes.js?ver=3"></script>
 <script>
 (function(){
   var videos = [
@@ -115,7 +115,12 @@ $wy_js = esc_url( get_template_directory_uri() ) . '/js/';
       libs: { three: "<?php echo $wy_js; ?>three.min.js", gsap: "<?php echo $wy_js; ?>gsap.min.js" }
     });
   };
-  if (window.WY_HOME_MODE !== "light") window.WY_HomeVideosStart();
+  // Autoptimize ставит скриптам defer: к этому моменту homeDissolve.js может быть
+  // ещё не выполнен. Отложенные скрипты выполняются до DOMContentLoaded — ждём его.
+  if (window.WY_HOME_MODE !== "light") {
+    if (window.WY_HomeDissolve_Start) window.WY_HomeVideosStart();
+    else document.addEventListener("DOMContentLoaded", window.WY_HomeVideosStart);
+  }
   window.showTrailer = function(){
     var trailer = document.getElementById('trailer');
     if(!trailer) return;
