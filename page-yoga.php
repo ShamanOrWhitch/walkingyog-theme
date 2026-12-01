@@ -16,7 +16,8 @@ if (!function_exists('wy_yoga_info')) {
 get_header();
 $yoga = wy_yoga_info();
 ?>
-<article class="wy-sheet wy-yoga">
+<article class="wy-sheet wy-yoga" data-wy-pager>
+    <?php get_template_part('template-parts/class-pager', null, ['current' => 'yoga']); ?>
 <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
     <h1 class="wy-sheet__title"><?php the_title(); ?></h1>
 

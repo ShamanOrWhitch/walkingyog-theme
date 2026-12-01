@@ -103,3 +103,15 @@ if (file_exists(get_stylesheet_directory() . '/inc/lab.php')) {
 if (file_exists(get_stylesheet_directory() . '/inc/menu.php')) {
     require_once get_stylesheet_directory() . '/inc/menu.php';
 }
+
+/* Танці (Rasta Dance): /dance/, пункт меню, schema.org — inc/dance.php */
+if (file_exists(get_stylesheet_directory() . '/inc/dance.php')) {
+    require_once get_stylesheet_directory() . '/inc/dance.php';
+}
+/* Листалка йога ‹ › танці — только на этих страницах */
+add_action('wp_enqueue_scripts', function () {
+    $f = get_stylesheet_directory() . '/js/wyPager.js';
+    if (file_exists($f) && (is_page('yoga') || is_page('dance'))) {
+        wp_enqueue_script('wy-pager', get_stylesheet_directory_uri() . '/js/wyPager.js', [], filemtime($f), true);
+    }
+});
