@@ -33,8 +33,11 @@ $d = wy_dance_info();
             <p class="wy-yoga__address">📍 <?php echo esc_html($d['address']); ?> — студія ЙогаБункер</p>
             <p class="wy-dance__safe">🛡 Безпечні заняття в укритті</p>
 
+            <p class="wy-signup">Запис: <a href="<?php echo esc_url($d['signup']); ?>" target="_blank" rel="noopener"><?php echo esc_html($d['signup_name']); ?></a></p>
+
             <p class="wy-yoga__actions">
-                <?php if ($d['route']) : ?><a class="wy-yoga__btn" href="<?php echo esc_url($d['route']); ?>" target="_blank" rel="noopener">Прокласти маршрут</a><?php endif; ?>
+                <a class="wy-yoga__btn" href="<?php echo esc_url($d['signup']); ?>" target="_blank" rel="noopener">Записатися</a>
+                <?php if ($d['route']) : ?><a class="wy-yoga__btn wy-yoga__btn--ghost" href="<?php echo esc_url($d['route']); ?>" target="_blank" rel="noopener">Прокласти маршрут</a><?php endif; ?>
                 <?php if ($d['map']) : ?><a class="wy-yoga__btn wy-yoga__btn--ghost" href="<?php echo esc_url($d['map']); ?>" target="_blank" rel="noopener">Google Maps</a><?php endif; ?>
             </p>
 

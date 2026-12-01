@@ -859,3 +859,11 @@ a.wy-labsec__card:focus-visible {
   text-shadow: none !important;
   font-weight: 700;
 }
+
+.wy-signup {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.wy-signup a {
+  color: #e45cff !important;
+}

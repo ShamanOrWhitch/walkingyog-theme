@@ -22,6 +22,8 @@ function wy_dance_info() {
         'poster'     => get_stylesheet_directory_uri() . '/images/dance-rasta.webp',
         'share'      => get_stylesheet_directory_uri() . '/images/dance-share.jpg',
         'icon'       => get_stylesheet_directory_uri() . '/images/dance-icon.webp',
+        'signup'     => 'https://www.instagram.com/yoga.tribalbunker/',   // запис
+        'signup_name' => '@yoga.tribalbunker',
         'map'        => $yoga['map'] ?? '',
         'route'      => $yoga['route'] ?? '',
         'embed'      => $yoga['embed'] ?? '',
