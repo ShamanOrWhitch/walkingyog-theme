@@ -11,29 +11,22 @@ const WY_MENU_OPTION = 'wy_menu_lineup';
 
 function wy_menu_defaults() {
     return [
-        ['path' => '/classes',      'title' => 'Classes',      'description' => 'йога · танці',                       'on' => 1],
-        ['path' => '/yoga',         'title' => 'Yoga class',   'description' => 'Ср 19:30 · Новобеличи',             'on' => 0],
-        ['path' => '/dance',        'title' => 'Dance class',  'description' => 'Ср, Пт 18:00 · Rasta Dance',         'on' => 0],
-        ['path' => '/bcm4sa',       'title' => 'BCM4SA',       'description' => 'игра',                               'on' => 1],
-        ['path' => '/creative-lab', 'title' => 'Creative Lab', 'description' => 'игры · танцы · музыка · сказки',     'on' => 1],
-        ['path' => '/jahtales',     'title' => 'Jah Tales',    'description' => 'Сказки Джа',                         'on' => 1],
+        ['path' => '/bcm4sa',       'title' => 'BCM4SA',       'description' => 'игра',                           'on' => 1],
+        ['path' => '/jahtales',     'title' => 'Jah Tales',    'description' => 'Сказки Джа',                     'on' => 1],
+        ['path' => '/yoga',         'title' => 'Yoga class',   'description' => 'Ср 19:30 · Новобеличи',         'on' => 1],
+        ['path' => '/dance',        'title' => 'Dance class',  'description' => 'Ср, Пт 18:00 · Rasta Dance',     'on' => 1],
+        ['path' => '/creative-lab', 'title' => 'Creative Lab', 'description' => 'игры · танцы · музыка · сказки', 'on' => 1],
     ];
 }
 
 function wy_menu_lineup() {
-    $saved = get_option(WY_MENU_OPTION);
-    // один раз: в уже сохранённый список добавляем Classes первым (йога и танцы — его ветки)
-    if (is_array($saved) && $saved && !get_option('wy_menu_classes_added')) {
-        $has = false;
-        foreach ($saved as $r) { if (($r['path'] ?? '') === '/classes') { $has = true; } }
-        if (!$has) {
-            foreach ($saved as &$r) { if (in_array($r['path'] ?? '', ['/yoga', '/dance'], true)) { $r['on'] = 0; } }
-            unset($r);
-            array_unshift($saved, ['path' => '/classes', 'title' => 'Classes', 'description' => 'йога · танці', 'on' => 1]);
-            update_option(WY_MENU_OPTION, $saved);
-        }
-        update_option('wy_menu_classes_added', 1, false);
+    // один раз после обновления темы: состав меню = 5 основных пунктов
+    // (сбрасывает прошлый список с Classes); дальше — как сохранено в wp-admin
+    if (!get_option('wy_menu_lineup_v2')) {
+        update_option(WY_MENU_OPTION, wy_menu_defaults());
+        update_option('wy_menu_lineup_v2', 1, false);
     }
+    $saved = get_option(WY_MENU_OPTION);
     return is_array($saved) && $saved ? $saved : wy_menu_defaults();
 }
 
@@ -46,9 +39,7 @@ add_filter('wya_menu_items', function ($items) {
         }
         foreach ((array) $items as $item) {
             $p = rtrim((string) wp_parse_url($item['url'] ?? '', PHP_URL_PATH), '/');
-            // Classes узнаём и по названию: пока нет /classes/, его ссылка ведёт на /yoga/
-            $isClasses = $row['path'] === '/classes' && ($item['title'] ?? '') === 'Classes' && !empty($item['children']);
-            if ($p !== rtrim($row['path'], '/') && !$isClasses) {
+            if ($p !== rtrim($row['path'], '/')) {
                 continue;
             }
             if ($row['title'] !== '') {

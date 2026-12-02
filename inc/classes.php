@@ -1,7 +1,7 @@
 <?php
 /*
- * Classes — общая страница занятий /classes/ (йога и танцы) и пункт меню
- * «Classes» с ветками Yoga class и Dance class.
+ * Classes — общая страница занятий /classes/ (йога и танцы). В меню её нет:
+ * йога и танцы там отдельными пунктами.
  */
 defined('ABSPATH') || exit;
 
@@ -31,20 +31,4 @@ add_action('admin_init', function () {
     update_option('wy_classes_page_created', 1, false);
 });
 
-/* Пункт «Classes» с ветками Yoga / Dance. */
-add_filter('wya_menu_items', function ($items) {
-    // пункт есть всегда: пока страницы /classes/ нет, он ведёт на первое занятие
-    $page = get_page_by_path('classes');
-    $list = wy_classes_list();
-    $url  = ($page && $page->post_status === 'publish') ? get_permalink($page) : (reset($list)['url'] ?? home_url('/yoga/'));
-    $children = [];
-    foreach ($list as $c) {
-        $children[] = ['title' => $c['title'], 'url' => $c['url'], 'description' => $c['when']];
-    }
-    $items[] = [
-        'title' => 'Classes', 'url' => $url, 'description' => 'йога · танці',
-        'icon' => '', 'preview' => '', 'external' => 0, 'new_tab' => 0, 'enabled' => 1,
-        'ring' => 0, 'order' => 990, 'children' => $children,
-    ];
-    return $items;
-});
+/* В меню с головой Classes не выводится: йога и танцы — отдельные пункты. */

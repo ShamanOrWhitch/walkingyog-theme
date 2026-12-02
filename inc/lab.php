@@ -204,11 +204,7 @@ function wy_lab_tree() {
     $tree     = [];
     foreach ($lab['zones'] as $key => $z) {
         $node = ['title' => $z['title'], 'url' => $z['url'], 'children' => []];
-        if ($key !== 'dance') {   // Танцы — сразу страница /dance/, без веток
-            foreach ($sections[$key]['cards'] ?? [] as $c) {
-                $node['children'][] = wy_lab_tree_node($c, $sections);
-            }
-        }
+        // в меню — только 4 зоны лаборатории; игры и моды живут внутри неё, не в меню
         if (!$node['children']) {
             unset($node['children']);
         }
@@ -221,7 +217,8 @@ add_filter('wya_menu_items', function ($items) {
     $lab  = wy_lab_info();
     $tree = wy_lab_tree();
     foreach ((array) $items as $i => $item) {
-        if (!empty($item['url']) && stripos($item['url'], '/creative-lab') !== false) {
+        // точный адрес /creative-lab, а не любой похожий (опытные пункты вида /creative-lab-old)
+        if (rtrim((string) wp_parse_url($item['url'] ?? '', PHP_URL_PATH), '/') === '/creative-lab') {
             if (empty($items[$i]['children'])) {
                 $items[$i]['children'] = $tree;
             }
