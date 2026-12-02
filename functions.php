@@ -124,3 +124,8 @@ add_action('wp_footer', function () {
     echo '<a class="wy-home-btn" href="' . esc_url(home_url('/')) . '" aria-label="На головну WalkingYog" title="На головну">'
        . '<span aria-hidden="true">⌂</span></a>';
 });
+
+/* Classes: /classes/ и пункт меню с ветками Yoga / Dance — inc/classes.php */
+if (file_exists(get_stylesheet_directory() . '/inc/classes.php')) {
+    require_once get_stylesheet_directory() . '/inc/classes.php';
+}

@@ -11,8 +11,9 @@ const WY_MENU_OPTION = 'wy_menu_lineup';
 
 function wy_menu_defaults() {
     return [
-        ['path' => '/yoga',         'title' => 'Yoga class',   'description' => 'Ср 19:30 · Новобеличи',             'on' => 1],
-        ['path' => '/dance',        'title' => 'Dance class',  'description' => 'Ср, Пт 18:00 · Rasta Dance',         'on' => 1],
+        ['path' => '/classes',      'title' => 'Classes',      'description' => 'йога · танці',                       'on' => 1],
+        ['path' => '/yoga',         'title' => 'Yoga class',   'description' => 'Ср 19:30 · Новобеличи',             'on' => 0],
+        ['path' => '/dance',        'title' => 'Dance class',  'description' => 'Ср, Пт 18:00 · Rasta Dance',         'on' => 0],
         ['path' => '/bcm4sa',       'title' => 'BCM4SA',       'description' => 'игра',                               'on' => 1],
         ['path' => '/creative-lab', 'title' => 'Creative Lab', 'description' => 'игры · танцы · музыка · сказки',     'on' => 1],
         ['path' => '/jahtales',     'title' => 'Jah Tales',    'description' => 'Сказки Джа',                         'on' => 1],
@@ -21,6 +22,18 @@ function wy_menu_defaults() {
 
 function wy_menu_lineup() {
     $saved = get_option(WY_MENU_OPTION);
+    // один раз: в уже сохранённый список добавляем Classes первым (йога и танцы — его ветки)
+    if (is_array($saved) && $saved && !get_option('wy_menu_classes_added')) {
+        $has = false;
+        foreach ($saved as $r) { if (($r['path'] ?? '') === '/classes') { $has = true; } }
+        if (!$has) {
+            foreach ($saved as &$r) { if (in_array($r['path'] ?? '', ['/yoga', '/dance'], true)) { $r['on'] = 0; } }
+            unset($r);
+            array_unshift($saved, ['path' => '/classes', 'title' => 'Classes', 'description' => 'йога · танці', 'on' => 1]);
+            update_option(WY_MENU_OPTION, $saved);
+        }
+        update_option('wy_menu_classes_added', 1, false);
+    }
     return is_array($saved) && $saved ? $saved : wy_menu_defaults();
 }
 
@@ -52,7 +65,9 @@ add_filter('wya_menu_items', function ($items) {
 /* ---------- wp-admin: Внешний вид → Меню с головой ---------- */
 add_action('admin_menu', function () {
     add_theme_page('Меню с головой', 'Меню с головой', 'manage_options', 'wy-menu-lineup', 'wy_menu_admin_page');
-});
+    // то же самое — внутри «Меню анимации», где его и ищут
+    add_submenu_page('walkingyog-animated-menu', 'Состав меню', 'Состав меню (тема)', 'manage_options', 'wy-menu-lineup-plugin', 'wy_menu_admin_page');
+}, 20);
 
 add_action('admin_init', function () {
     register_setting('wy_menu_lineup', WY_MENU_OPTION, [

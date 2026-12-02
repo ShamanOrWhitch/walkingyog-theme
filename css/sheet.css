@@ -985,3 +985,32 @@ body.admin-bar .wy-home-btn { top: 46px; }
   opacity: .8;
 }
 .wy-pager__home:hover { opacity: 1; text-decoration: none; }
+
+/* ---------- /classes/ ---------- */
+.wy-classes__lead { font-size: 1.1rem; opacity: .9; }
+.wy-classes__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  max-width: 1100px;
+  margin: 18px 0;
+  align-items: end;
+}
+.wy-classes__card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #fff !important;
+  text-decoration: none !important;
+}
+.wy-classes__card img {
+  width: 100%;
+  max-height: 560px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 0 30px rgba(255, 200, 80, .2);
+  transition: transform .25s ease;
+}
+.wy-classes__card:hover img { transform: translateY(-3px); }
+.wy-classes__name { font-size: 1.3rem; font-weight: 700; }
+.wy-classes__when { color: #f0b23a; font-weight: 700; }

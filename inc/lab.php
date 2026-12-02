@@ -39,7 +39,7 @@ function wy_lab_info() {
             'dance' => [
                 'title' => 'Танцы',
                 'text'  => 'Танцы, практики движения, видео',
-                'url'   => home_url('/creative-lab/dance/'),
+                'url'   => home_url('/dance/'),   // страница занятий Rasta Dance
                 'clip'  => '',
                 'pos'   => 'bl',
             ],
@@ -139,7 +139,6 @@ add_action('admin_init', function () {
         return $id;
     };
     $gameplay = $make('gameplay', 'Gameplay', $lab->ID, 'page-lab-section.php');
-    $make('dance', 'Танцы', $lab->ID, 'page-lab-section.php');
     $make('music', 'Музыка', $lab->ID, 'page-lab-section.php');
     if ($gameplay && !is_wp_error($gameplay)) {
         $fo4 = $make('fallout-4', 'Fallout 4', $gameplay, 'page-lab-section.php');
@@ -205,8 +204,10 @@ function wy_lab_tree() {
     $tree     = [];
     foreach ($lab['zones'] as $key => $z) {
         $node = ['title' => $z['title'], 'url' => $z['url'], 'children' => []];
-        foreach ($sections[$key]['cards'] ?? [] as $c) {
-            $node['children'][] = wy_lab_tree_node($c, $sections);
+        if ($key !== 'dance') {   // Танцы — сразу страница /dance/, без веток
+            foreach ($sections[$key]['cards'] ?? [] as $c) {
+                $node['children'][] = wy_lab_tree_node($c, $sections);
+            }
         }
         if (!$node['children']) {
             unset($node['children']);
