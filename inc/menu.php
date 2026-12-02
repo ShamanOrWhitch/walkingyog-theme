@@ -46,7 +46,9 @@ add_filter('wya_menu_items', function ($items) {
         }
         foreach ((array) $items as $item) {
             $p = rtrim((string) wp_parse_url($item['url'] ?? '', PHP_URL_PATH), '/');
-            if ($p !== rtrim($row['path'], '/')) {
+            // Classes узнаём и по названию: пока нет /classes/, его ссылка ведёт на /yoga/
+            $isClasses = $row['path'] === '/classes' && ($item['title'] ?? '') === 'Classes' && !empty($item['children']);
+            if ($p !== rtrim($row['path'], '/') && !$isClasses) {
                 continue;
             }
             if ($row['title'] !== '') {

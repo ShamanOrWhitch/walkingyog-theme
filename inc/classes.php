@@ -33,16 +33,16 @@ add_action('admin_init', function () {
 
 /* Пункт «Classes» с ветками Yoga / Dance. */
 add_filter('wya_menu_items', function ($items) {
+    // пункт есть всегда: пока страницы /classes/ нет, он ведёт на первое занятие
     $page = get_page_by_path('classes');
-    if (!$page || $page->post_status !== 'publish') {
-        return $items;
-    }
+    $list = wy_classes_list();
+    $url  = ($page && $page->post_status === 'publish') ? get_permalink($page) : (reset($list)['url'] ?? home_url('/yoga/'));
     $children = [];
-    foreach (wy_classes_list() as $c) {
+    foreach ($list as $c) {
         $children[] = ['title' => $c['title'], 'url' => $c['url'], 'description' => $c['when']];
     }
     $items[] = [
-        'title' => 'Classes', 'url' => get_permalink($page), 'description' => 'йога · танці',
+        'title' => 'Classes', 'url' => $url, 'description' => 'йога · танці',
         'icon' => '', 'preview' => '', 'external' => 0, 'new_tab' => 0, 'enabled' => 1,
         'ring' => 0, 'order' => 990, 'children' => $children,
     ];
