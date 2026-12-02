@@ -115,3 +115,12 @@ add_action('wp_enqueue_scripts', function () {
         wp_enqueue_script('wy-pager', get_stylesheet_directory_uri() . '/js/wyPager.js', [], filemtime($f), true);
     }
 });
+
+/* Кнопка «На главную» на всех страницах, кроме самой главной. */
+add_action('wp_footer', function () {
+    if (is_front_page() || is_home()) {
+        return;
+    }
+    echo '<a class="wy-home-btn" href="' . esc_url(home_url('/')) . '" aria-label="На головну WalkingYog" title="На головну">'
+       . '<span aria-hidden="true">⌂</span></a>';
+});

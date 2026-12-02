@@ -942,3 +942,46 @@ a.wy-labsec__card:focus-visible {
 .wy-yoga__map {
   background: #0d0f12;
 }
+
+/* кнопка «на главную» */
+.wy-home-btn {
+  position: fixed;
+  left: 14px;
+  top: 14px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .7);
+  border: 1px solid rgba(0, 255, 255, .35);
+  color: #0ff !important;
+  font-size: 24px;
+  line-height: 1;
+  text-decoration: none !important;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: background-color .2s ease, transform .2s ease;
+}
+.wy-home-btn:hover,
+.wy-home-btn:focus-visible {
+  background: rgba(0, 60, 70, .85);
+  transform: scale(1.06);
+}
+body.admin-bar .wy-home-btn { top: 46px; }
+@media (max-width: 782px) { body.admin-bar .wy-home-btn { top: 60px; } }
+.wy-pager__mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.wy-pager__home {
+  color: #cfe9ff !important;
+  font-size: .9rem;
+  text-decoration: none;
+  opacity: .8;
+}
+.wy-pager__home:hover { opacity: 1; text-decoration: none; }
