@@ -41,6 +41,13 @@ $d = wy_dance_info();
                 <?php if ($d['map']) : ?><a class="wy-yoga__btn wy-yoga__btn--ghost" href="<?php echo esc_url($d['map']); ?>" target="_blank" rel="noopener">Google Maps</a><?php endif; ?>
             </p>
 
+            <figure class="wy-class-video" style="--ar:540/540">
+                <video controls playsinline preload="none" poster="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/dance-class-poster.webp'); ?>" width="540" height="540">
+                    <source src="https://walkingyog.com/wp-content/uploads/2026/12/dance-class.mp4" type="video/mp4">
+                </video>
+                <figcaption>Rasta Dance — як проходить заняття</figcaption>
+            </figure>
+
             <?php if ($d['embed']) : ?>
                 <div class="wy-yoga__map">
                     <iframe src="<?php echo esc_url($d['embed']); ?>" title="Карта: <?php echo esc_attr($d['address']); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>

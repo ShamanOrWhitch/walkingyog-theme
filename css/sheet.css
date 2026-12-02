@@ -867,3 +867,23 @@ a.wy-labsec__card:focus-visible {
 .wy-signup a {
   color: #e45cff !important;
 }
+
+/* видео занятия (йога, танцы): грузится только по нажатию Play */
+.wy-class-video {
+  margin: 16px 0;
+  max-width: 420px;
+}
+.wy-class-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ar);
+  border-radius: 14px;
+  background: #000;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
+}
+.wy-class-video figcaption {
+  margin-top: 6px;
+  font-size: .9rem;
+  opacity: .8;
+}
