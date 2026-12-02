@@ -204,7 +204,13 @@ function wy_lab_tree() {
     $tree     = [];
     foreach ($lab['zones'] as $key => $z) {
         $node = ['title' => $z['title'], 'url' => $z['url'], 'children' => []];
-        // в меню — только 4 зоны лаборатории; игры и моды живут внутри неё, не в меню
+        // ветки как в лаборатории: Gameplay → игры → моды, Музыка → площадки;
+        // Танцы — сразу страница Rasta Dance (/dance/), без веток
+        if ($key !== 'dance') {
+            foreach ($sections[$key]['cards'] ?? [] as $c) {
+                $node['children'][] = wy_lab_tree_node($c, $sections);
+            }
+        }
         if (!$node['children']) {
             unset($node['children']);
         }
