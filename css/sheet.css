@@ -934,3 +934,11 @@ a.wy-labsec__card:focus-visible {
   aspect-ratio: 1 / 1;
   background: #000;
 }
+
+/* тёмная карта: светлая Google-карта инвертируется, оттенки возвращаются на место */
+.wy-yoga__map iframe {
+  filter: invert(.92) hue-rotate(180deg) brightness(.95) contrast(.9) saturate(.85);
+}
+.wy-yoga__map {
+  background: #0d0f12;
+}
