@@ -48,7 +48,7 @@ $yoga = wy_yoga_info();
 
             <figure class="wy-class-video" style="--ar:480/820">
                 <video controls playsinline preload="none" poster="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/yoga-class-poster.webp'); ?>" width="480" height="820">
-                    <source src="https://walkingyog.com/wp-content/uploads/2026/12/yoga-class.mp4" type="video/mp4">
+                    <source src="https://walkingyog.com/wp-content/uploads/2026/12/yoga-class.mp4#t=2" type="video/mp4">
                 </video>
                 <figcaption>Як проходить заняття йогою в Йога Бункері</figcaption>
             </figure>

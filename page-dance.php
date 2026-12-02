@@ -19,7 +19,12 @@ $d = wy_dance_info();
     <h1 class="wy-sheet__title"><?php the_title(); ?></h1>
 
     <div class="wy-yoga__grid">
-        <img class="wy-yoga__poster" src="<?php echo esc_url($d['poster']); ?>" alt="Rasta Dance — Hip-Hop та Break Dance, 5–14 років" width="900" height="900" fetchpriority="high">
+        <!-- афиша = кнопка видео: нажатие запускает ролик на её месте -->
+        <button type="button" class="wy-playposter" data-video="https://walkingyog.com/wp-content/uploads/2026/12/dance-class.mp4" aria-label="Дивитися відео заняття Rasta Dance">
+            <img class="wy-yoga__poster" src="<?php echo esc_url($d['poster']); ?>" alt="Rasta Dance — Hip-Hop та Break Dance, 5–14 років" width="900" height="900" fetchpriority="high">
+            <span class="wy-playposter__btn" aria-hidden="true">▶</span>
+            <span class="wy-playposter__hint">Дивитися заняття</span>
+        </button>
 
         <div class="wy-yoga__info">
             <p class="wy-mod__kicker">Dance class 🔥</p>
@@ -41,13 +46,6 @@ $d = wy_dance_info();
                 <?php if ($d['map']) : ?><a class="wy-yoga__btn wy-yoga__btn--ghost" href="<?php echo esc_url($d['map']); ?>" target="_blank" rel="noopener">Google Maps</a><?php endif; ?>
             </p>
 
-            <figure class="wy-class-video" style="--ar:540/540">
-                <video controls playsinline preload="none" poster="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/dance-class-poster.webp'); ?>" width="540" height="540">
-                    <source src="https://walkingyog.com/wp-content/uploads/2026/12/dance-class.mp4" type="video/mp4">
-                </video>
-                <figcaption>Rasta Dance — як проходить заняття</figcaption>
-            </figure>
-
             <?php if ($d['embed']) : ?>
                 <div class="wy-yoga__map">
                     <iframe src="<?php echo esc_url($d['embed']); ?>" title="Карта: <?php echo esc_attr($d['address']); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -61,6 +59,24 @@ $d = wy_dance_info();
     </div>
 <?php endwhile; endif; ?>
 </article>
+<script>
+/* афиша → видео на том же месте */
+(function () {
+  var b = document.querySelector(".wy-playposter");
+  if (!b) return;
+  b.addEventListener("click", function () {
+    var v = document.createElement("video");
+    v.src = b.getAttribute("data-video");
+    v.controls = true;
+    v.autoplay = true;
+    v.playsInline = true;
+    v.className = "wy-yoga__poster wy-playposter__video";
+    b.replaceWith(v);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+})();
+</script>
 <?php get_template_part('template-parts/donate-box'); ?>
 <?php
 get_footer();

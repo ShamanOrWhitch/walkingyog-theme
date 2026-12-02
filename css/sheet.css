@@ -887,3 +887,50 @@ a.wy-labsec__card:focus-visible {
   font-size: .9rem;
   opacity: .8;
 }
+
+/* афиша танцев — кнопка видео */
+.wy-playposter {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.wy-playposter .wy-yoga__poster { display: block; }
+.wy-playposter__btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78px;
+  height: 78px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(230, 58, 42, .88);
+  color: #fff;
+  font-size: 30px;
+  line-height: 78px;
+  text-align: center;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, .25), 0 8px 30px rgba(0, 0, 0, .5);
+  transition: transform .2s ease;
+}
+.wy-playposter:hover .wy-playposter__btn,
+.wy-playposter:focus-visible .wy-playposter__btn { transform: translate(-50%, -50%) scale(1.1); }
+.wy-playposter__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .65);
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 700;
+}
+.wy-playposter__video {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #000;
+}
