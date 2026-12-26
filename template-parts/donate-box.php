@@ -5,7 +5,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-$img = 'https://walkingyog.com/wp-content/uploads/2025/12/Стеклянная-донатная-коробка_1.png';
+// 448 px, 36 КБ вместо PNG на 1,6 МБ: шкатулка на экране 70 px
+$img = get_stylesheet_directory_uri() . '/images/donate-box.webp';
 ?>
 <a class="wy-chest" href="<?php echo esc_url(home_url('/donatik')); ?>" aria-label="Донат">
     <img src="<?php echo esc_url($img); ?>" alt="">

@@ -1014,3 +1014,14 @@ body.admin-bar .wy-home-btn { top: 46px; }
 .wy-classes__card:hover img { transform: translateY(-3px); }
 .wy-classes__name { font-size: 1.3rem; font-weight: 700; }
 .wy-classes__when { color: #f0b23a; font-weight: 700; }
+
+/* широкий экран: страницы с колонкой 1100px стоят по центру, а не у левого края */
+@media (min-width: 1200px) {
+  .wy-labsec,
+  .wy-mod,
+  .wy-yoga,
+  .wy-classes {
+    padding-left: max(4vw, calc((100% - 1100px) / 2));
+    padding-right: max(4vw, calc((100% - 1100px) / 2));
+  }
+}

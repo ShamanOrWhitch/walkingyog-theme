@@ -116,6 +116,13 @@ html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:Arial
   .thumb{ width:160px; height:90px; flex:0 0 auto; }
   .jah-wrap{ width:95vw; height:56.25vw; max-height:60vh; border-radius:10px; }
 }
+/* телефон: все кнопки видны, ряд переносится */
+@media (max-width: 720px){
+  .jah-wrap{ height:auto; max-height:none; overflow:visible; }
+  .jah-wrap video#mainVideo{ height:56vh; }
+  .controls-row{ position:static; flex-wrap:wrap; padding:10px 0; }
+  .ctrl-btn{ min-height:40px; }
+}
 
 /* overlay controls for fullscreen manual Prev/Next */
 .fs-controls {
@@ -290,7 +297,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const preload1 = document.createElement('video');
   const preload2 = document.createElement('video');
   [preload1, preload2].forEach(v=>{
-    v.preload = 'auto';
+    v.preload = v === preload1 ? 'auto' : 'metadata'; // целиком только следующий ролик
     v.muted = true;
     v.playsInline = true;
     v.style.display = 'none';

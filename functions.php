@@ -2,16 +2,6 @@
 // Safety
 if (!defined('ABSPATH')) exit;
 
-// Custom styles
-add_action('wp_enqueue_scripts', function () {
-  wp_enqueue_style(
-    'custom-core',
-    get_stylesheet_directory_uri() . '/core.css',
-    [],
-    time()
-  );
-});
-
 add_action('wp_enqueue_scripts', function () {
 
     // основной стиль темы (если есть)

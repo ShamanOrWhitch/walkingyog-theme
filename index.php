@@ -210,16 +210,16 @@ $wy_js = esc_url( get_template_directory_uri() ) . '/js/';
 <link rel="stylesheet" href="<?php echo get_stylesheet_directory_uri(); ?>/css/core.css">
 
 <div id="donation-box">
-  <img id="donate-img" src="https://walkingyog.com/wp-content/uploads/2025/12/Стеклянная-донатная-коробка_1.png">
+  <img id="donate-img" src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/images/donate-box.webp" alt="Donate">
   <video id="donate-hover" src="https://walkingyog.com/wp-content/uploads/2025/12/video-6.mp4"
-    muted loop playsinline></video>
+    muted loop playsinline preload="none"></video>
 </div>
 
 <!-- затемнение + видео открытия -->
 <div id="donate-transition">
   <video id="donate-open-video"
     src="https://walkingyog.com/wp-content/uploads/2026/01/openbox.mp4"
-    muted playsinline></video>
+    muted playsinline preload="none"></video>
 </div>
 
 <!-- popup донатов -->
@@ -343,7 +343,7 @@ closeBtn.addEventListener('click', ()=>{
         id="creative-portal-video"
         muted
         playsinline
-        preload="auto"
+        preload="none"
     >
         <source
             src="https://walkingyog.com/wp-content/uploads/2026/09/Portal.mp4"
@@ -402,6 +402,16 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     let started = false;
+
+    /* 2,5 МБ портала качаем, только когда к ссылке потянулись */
+    const labLink = 'a[href="/creative-lab/"],a[href="https://walkingyog.com/creative-lab/"]';
+    ['pointerover', 'focusin'].forEach(function (type) {
+        document.addEventListener(type, function (event) {
+            if (portalVideo.preload !== 'auto' && event.target.closest && event.target.closest(labLink)) {
+                portalVideo.preload = 'auto';
+            }
+        }, { passive: true });
+    });
 
     document.addEventListener('click', function (event) {
 
