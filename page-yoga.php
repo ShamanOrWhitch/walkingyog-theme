@@ -35,7 +35,7 @@ $yoga = wy_yoga_info();
 
         <div class="wy-yoga__info">
             <p class="wy-mod__kicker">Yoga class 🙏</p>
-            <p class="wy-yoga__when"><?php echo esc_html($yoga['when']); ?></p>
+            <p class="wy-yoga__when"><?php echo esc_html($yoga['when']); ?><?php if (function_exists('wy_next_tag')) wy_next_tag('yoga'); ?></p>
             <p>Welcome! Йога в Новобеличах (Новобіличі, Святошинский район Киева) — практика каждую среду, приходи.</p>
             <p class="wy-yoga__address">📍 <?php echo esc_html($yoga['address']); ?></p>
             <p class="wy-signup">Запись: <a href="<?php echo esc_url($yoga['instagram']); ?>" target="_blank" rel="noopener">@yoga.tribalbunker</a></p>

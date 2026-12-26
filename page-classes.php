@@ -16,25 +16,35 @@ $y    = function_exists('wy_yoga_info') ? wy_yoga_info() : [];
 <article class="wy-sheet wy-classes">
 <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
     <h1 class="wy-sheet__title"><?php the_title(); ?></h1>
-    <p class="wy-classes__lead">Київ, Новобіличі · вул. Олевська, 3Г · студія ЙогаБункер · безпечно в укритті</p>
+    <p class="wy-classes__lead">Київ, Новобіличі · студія ЙогаБункер · безпечно в укритті</p>
 
+    <!-- Коли, запис і дорога — на першому екрані телефону; афіша веде на сторінку заняття -->
     <div class="wy-classes__cards">
-        <?php foreach ($list as $c) : ?>
-            <a class="wy-classes__card" href="<?php echo esc_url($c['url']); ?>">
-                <img src="<?php echo esc_url($c['poster']); ?>" alt="<?php echo esc_attr($c['name']); ?>" loading="lazy" style="aspect-ratio:<?php echo esc_attr($c['ratio']); ?>">
-                <span class="wy-classes__name"><?php echo esc_html($c['title']); ?></span>
-                <span class="wy-classes__when"><?php echo esc_html($c['when']); ?></span>
-            </a>
+        <?php foreach ($list as $key => $c) : ?>
+            <section class="wy-classes__card">
+                <a class="wy-classes__poster" href="<?php echo esc_url($c['url']); ?>">
+                    <img src="<?php echo esc_url($c['poster']); ?>" alt="<?php echo esc_attr($c['name']); ?>" style="aspect-ratio:<?php echo esc_attr($c['ratio']); ?>">
+                </a>
+                <div class="wy-classes__text">
+                    <h2 class="wy-classes__name"><a href="<?php echo esc_url($c['url']); ?>"><?php echo esc_html($c['name']); ?></a></h2>
+                    <p class="wy-classes__when"><?php echo esc_html($c['when']); ?></p>
+                    <?php wy_next_tag($key, 'uk'); ?>
+                    <p class="wy-classes__go">
+                        <a class="wy-yoga__btn" href="<?php echo esc_url($c['signup']); ?>" target="_blank" rel="noopener">Записатися</a>
+                        <a class="wy-classes__more" href="<?php echo esc_url($c['url']); ?>">Докладніше</a>
+                    </p>
+                </div>
+            </section>
         <?php endforeach; ?>
     </div>
 
-    <?php if (!empty($y['embed'])) : ?>
-        <p class="wy-yoga__actions">
-            <a class="wy-yoga__btn" href="<?php echo esc_url($y['instagram']); ?>" target="_blank" rel="noopener">Записатися · @yoga.tribalbunker</a>
-            <a class="wy-yoga__btn wy-yoga__btn--ghost" href="<?php echo esc_url($y['route']); ?>" target="_blank" rel="noopener">Прокласти маршрут</a>
-        </p>
-        <div class="wy-yoga__map" style="max-width:1100px">
-            <iframe src="<?php echo esc_url($y['embed']); ?>" title="Карта: вул. Олевська, 3Г" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <?php if (!empty($y['route'])) : ?>
+        <a class="wy-classes__route" href="<?php echo esc_url($y['route']); ?>" target="_blank" rel="noopener">
+            <span>📍 <?php echo esc_html($y['address']); ?></span>
+            <strong>Прокласти маршрут ›</strong>
+        </a>
+        <div class="wy-yoga__map wy-classes__map">
+            <iframe src="<?php echo esc_url($y['embed']); ?>" title="Карта: <?php echo esc_attr($y['address']); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
     <?php endif; ?>
 <?php endwhile; endif; ?>

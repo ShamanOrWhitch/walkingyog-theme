@@ -28,6 +28,14 @@ get_header();
     <canvas id="dissolve-canvas" aria-hidden="true"></canvas>
     <button type="button" class="wy-home-play" hidden><span class="wy-home-play__icon" aria-hidden="true">&#9654;&#xFE0E;</span><span class="wy-home-play__text">Включить видео</span></button>
 </div>
+<?php if (function_exists('wy_next_tag')) : ?>
+<!-- Ближайшее занятие: одно нажатие до времени, записи и карты -->
+<a class="wy-next-chip" href="<?php echo esc_url(home_url('/classes/')); ?>">
+    <span aria-hidden="true">🧘</span>
+    <?php wy_next_tag('', 'ru', 'Йога и танцы в Новобеличах'); ?>
+    <span aria-hidden="true">›</span>
+</a>
+<?php endif; ?>
 <script>
 /* картинка готова — заставку убираем сразу, не ждём 2 секунды из footer.php */
 (function () {
@@ -189,17 +197,21 @@ $wy_js = esc_url( get_template_directory_uri() ) . '/js/';
     <h2 style="margin:0 0 10px;color:#9aa">Держи баланс 🌐 —  by ShamanOrWitch</h2>
 
     <?php if (function_exists('wy_yoga_info')) : $wy_yoga = wy_yoga_info(); ?>
-    <section class="wy-yoga-home" aria-label="Йога в Новобеличах">
+    <section class="wy-yoga-home" aria-label="Йога и танцы в Новобеличах">
       <a class="wy-yoga-home__poster" href="<?php echo esc_url($wy_yoga['url']); ?>">
         <img src="<?php echo esc_url($wy_yoga['poster']); ?>" alt="Йога Бункер в Новобеличах по средам" loading="lazy" width="864" height="1536">
       </a>
       <div class="wy-yoga-home__text">
-        <p class="wy-yoga-home__title">🧘 Йога в Новобеличах</p>
-        <p class="wy-yoga-home__when"><?php echo esc_html($wy_yoga['when']); ?></p>
+        <p class="wy-yoga-home__title">🧘 Йога и танцы в Новобеличах</p>
+        <p class="wy-yoga-home__when">Йога: <?php echo esc_html($wy_yoga['when']); ?></p>
+        <?php if (function_exists('wy_dance_info')) : ?>
+        <p class="wy-yoga-home__when">Танцы: <?php echo esc_html(wy_dance_info()['when_ru']); ?></p>
+        <?php endif; ?>
         <p class="wy-yoga-home__where">📍 <?php echo esc_html($wy_yoga['address']); ?></p>
         <p class="wy-yoga-home__actions">
           <a class="wy-yoga__btn" href="<?php echo esc_url($wy_yoga['route']); ?>" target="_blank" rel="noopener">Маршрут</a>
-          <a class="wy-yoga__btn wy-yoga__btn--ghost" href="<?php echo esc_url($wy_yoga['url']); ?>">Как найти</a>
+          <a class="wy-yoga__btn" href="<?php echo esc_url($wy_yoga['instagram']); ?>" target="_blank" rel="noopener">Записаться</a>
+          <a class="wy-yoga__btn wy-yoga__btn--ghost" href="<?php echo esc_url(home_url('/classes/')); ?>">Подробнее</a>
         </p>
       </div>
     </section>

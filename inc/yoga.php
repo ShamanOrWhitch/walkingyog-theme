@@ -20,6 +20,7 @@ function wy_yoga_info() {
     return [
         'name'         => 'Йога Бункер в Новобеличах',
         'when'         => 'Среда, 19:30',
+        'when_uk'      => 'Середа, 19:30',
         'when_short'   => 'Ср 19:30',
         'day'          => 'Wednesday',
         'time'         => '19:30',

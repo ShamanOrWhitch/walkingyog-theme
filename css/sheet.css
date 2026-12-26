@@ -1035,30 +1035,101 @@ body.admin-bar .wy-home-btn { top: 46px; }
 .wy-classes__lead { font-size: 1.1rem; opacity: .9; }
 .wy-classes__cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 14px;
   max-width: 1100px;
-  margin: 18px 0;
-  align-items: end;
+  margin: 14px 0;
 }
 .wy-classes__card {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: #fff !important;
+  gap: 16px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid rgba(240, 178, 58, .35);
+  border-radius: 14px;
+  background: rgba(240, 178, 58, .08);
+}
+.wy-classes__poster {
+  flex: 0 0 34%;
+  max-width: 200px;
+}
+.wy-classes__poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.wy-classes__text { min-width: 0; }
+.wy-classes__name { margin: 0 0 4px; font-size: 1.3rem; font-weight: 700; }
+.wy-classes__name a { color: #fff; text-decoration: none; }
+.wy-classes__when { margin: 0 0 6px; color: #f0b23a !important; font-weight: 700; }
+.wy-classes__go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+  margin: 10px 0 0;
+}
+.wy-classes__more {
+  padding: 10px 0;
+  color: #f0b23a;
+}
+.wy-classes__route {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f0b23a;
+  color: #1a1208 !important;
   text-decoration: none !important;
 }
-.wy-classes__card img {
-  width: 100%;
-  max-height: 560px;
-  object-fit: cover;
-  border-radius: 14px;
-  box-shadow: 0 0 30px rgba(255, 200, 80, .2);
-  transition: transform .25s ease;
+.wy-classes__map { max-width: 1100px; max-height: 60vh; }
+
+/* «Сегодня в 18:00» — js/wyNext.js */
+.wy-next[hidden] { display: none; }
+.wy-classes .wy-next,
+.wy-yoga__when .wy-next {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 600;
 }
-.wy-classes__card:hover img { transform: translateY(-3px); }
-.wy-classes__name { font-size: 1.3rem; font-weight: 700; }
-.wy-classes__when { color: #f0b23a; font-weight: 700; }
+.wy-classes .wy-next[hidden],
+.wy-yoga__when .wy-next[hidden] { display: none; }
+.wy-yoga__when .wy-next { margin-left: 10px; vertical-align: middle; }
+.wy-classes .wy-next.is-today,
+.wy-yoga__when .wy-next.is-today { background: #1f8a4c; }
+/* главная: строка над роликом */
+.wy-next-chip {
+  box-sizing: border-box;
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  max-width: calc(100vw - 24px);
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid rgba(240, 178, 58, .6);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .75);
+  color: #fff !important;
+  font: 600 15px/1.2 Arial, sans-serif;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.wy-next-chip:hover,
+.wy-next-chip:focus-visible { outline: none; box-shadow: 0 0 0 2px #f0b23a; }
 
 /* широкий экран: страницы с колонкой 1100px стоят по центру, а не у левого края */
 @media (min-width: 1200px) {
@@ -1137,12 +1208,8 @@ body.admin-bar .wy-home-btn { top: 46px; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin: 10px 0;
   }
-  .wy-classes__card img {
-    width: auto;
-    max-width: 100%;
-    max-height: calc(100vh - 170px);
-    align-self: flex-start;
-    object-fit: contain;
+  .wy-classes__poster {
+    flex-basis: 26%;
   }
 
   .wy-lab {

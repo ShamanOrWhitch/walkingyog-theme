@@ -33,7 +33,7 @@ $d = wy_dance_info();
                 <?php foreach ($d['styles'] as $s) : ?><li><?php echo esc_html($s); ?></li><?php endforeach; ?>
                 <li>та ін.</li>
             </ul>
-            <p class="wy-yoga__when"><?php echo esc_html($d['when']); ?></p>
+            <p class="wy-yoga__when"><?php echo esc_html($d['when']); ?><?php if (function_exists('wy_next_tag')) wy_next_tag('dance', 'uk'); ?></p>
             <p class="wy-dance__ages"><?php echo esc_html($d['ages']); ?> · кожен знайде свій стиль</p>
             <p class="wy-yoga__address">📍 <?php echo esc_html($d['address']); ?> — студія ЙогаБункер</p>
             <p class="wy-dance__safe">🛡 Безпечні заняття в укритті</p>

@@ -13,6 +13,7 @@ function wy_dance_info() {
         'name'       => 'Rasta Dance — танцювальні групи в Новобіличах',
         'title'      => 'Rasta Dance — Hip-Hop та Break Dance, середа та п’ятниця о 18:00',
         'when'       => 'Середа та п’ятниця, 18:00',
+        'when_ru'    => 'Среда и пятница, 18:00',
         'when_short' => 'Ср, Пт 18:00',
         'days'       => ['Wednesday', 'Friday'],
         'time'       => '18:00',
