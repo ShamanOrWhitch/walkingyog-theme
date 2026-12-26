@@ -113,6 +113,24 @@ body {
   padding:24px;
   border-radius:16px;
 }
+.wy-solana{
+  margin:18px 0;
+  padding:16px;
+  border:1px solid #9945ff;
+  border-radius:12px;
+  text-align:center;
+}
+.wy-solana img{display:block;margin:12px auto;max-width:60vw;height:auto;border-radius:8px}
+.wy-solana code{font-size:15px;overflow-wrap:anywhere;user-select:all}
+.wy-solana button{
+  min-height:44px;
+  padding:0 20px;
+  border:1px solid #14f195;
+  border-radius:22px;
+  font:inherit;
+  cursor:pointer;
+}
+.wy-solana-note{opacity:.75;font-size:14px}
 #donatik-close{
   position:absolute;
   top:16px;

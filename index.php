@@ -244,6 +244,13 @@ $wy_js = esc_url( get_template_directory_uri() ) . '/js/';
     <p>4441114460166356 — mono</p>
     <p>4323345032895139 — A-Bank</p>
     <p>4149629371106865 — Privat24</p>
+    <div class="wy-solana">
+      <p><b>Solana</b> — SOL, USDC, NFT, Star Atlas</p>
+      <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/images/solana-qr.svg" width="168" height="168" loading="lazy" alt="QR: Solana address">
+      <p><code id="wy-solana-address">6p5qiitHPQN3iK5boUAxCXdYoZQCoBY1UdBKgT4jZfNY</code></p>
+      <button type="button" id="wy-solana-copy">Copy address</button>
+      <p class="wy-solana-note">Solana network only</p>
+    </div>
     <p>USDT TRC20</p>
     <?php echo do_shortcode('[sc name="Cdon"]'); ?>
   </div>
@@ -257,6 +264,18 @@ const trans = document.getElementById('donate-transition');
 const openVid = document.getElementById('donate-open-video');
 const popup = document.getElementById('donatik-popup');
 const closeBtn = document.getElementById('donatik-close');
+
+/* Solana: адрес в буфер, а если браузер не даёт, просто выделить его */
+document.getElementById('wy-solana-copy').addEventListener('click', async (e) => {
+  const address = document.getElementById('wy-solana-address');
+  try {
+    await navigator.clipboard.writeText(address.textContent);
+    e.target.textContent = 'Copied ✓';
+    setTimeout(() => { e.target.textContent = 'Copy address'; }, 2000);
+  } catch (_) {
+    getSelection().selectAllChildren(address);
+  }
+});
 
 /* появление через 120 сек */
 setTimeout(()=> box.classList.add('show'), 116000);
