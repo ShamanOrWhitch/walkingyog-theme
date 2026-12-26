@@ -256,7 +256,7 @@
     function ensureSlot(slot, index, hold) {
       var v = layers[slot];
       var src = videos[index];
-      if (slotClip[slot] !== index || v.getAttribute("src") !== src) {
+      if (slotClip[slot] !== index || v.getAttribute("src") !== src || v.error) {   // v.error: прошлая загрузка сорвалась
         slotClip[slot] = index;
         try { v.pause(); } catch (e) {}
         v.src = src;
@@ -535,6 +535,7 @@
     }
 
     ensureSlot(0, 0, false).then(function (ok) {
+      if (opts.onFirst) opts.onFirst(ok);
       if (!ok) return;
       layers[0].style.opacity = "1";
       layers[0].style.zIndex = "2";
@@ -543,7 +544,12 @@
       phase = "play";
       if (paused) { try { layers[0].pause(); } catch (e) {} }
       publish();
-      ensureSlot(1, 1 % videos.length, true);
+      // второй ролик не спорит с первым за сеть; единственный ролик второй раз не качаем
+      if (videos.length > 1) {
+        setTimeout(function () {
+          if (!busy && !paused && slotClip[1 - shown] < 0) ensureSlot(1 - shown, (currentIndex + 1) % videos.length, true);
+        }, opts.nextDelay || 0);
+      }
 
       // на мощном компьютере заранее, в простое, подгружаем библиотеки разлёта
       if (fractalAllowed) {
@@ -551,7 +557,7 @@
         idle(function () { ensureFractal().catch(function () { fractalAllowed = false; }); });
       }
 
-      if (opts.auto !== false) {
+      if (opts.auto !== false && videos.length > 1) {
         var first = opts.firstDelay != null ? opts.firstDelay : 12000;
         var gapMin = opts.intervalMin != null ? opts.intervalMin : 45000;
         var jitter = opts.intervalJitter != null ? opts.intervalJitter : 20000;
@@ -579,7 +585,9 @@
         currentIndex = index;
         phase = "play";
         publish();
-        ensureSlot(1 - slot, (index + 1) % videos.length, true);
+        layers[slot].style.opacity = "1";
+        layers[slot].style.zIndex = "2";
+        if (videos.length > 1) ensureSlot(1 - slot, (index + 1) % videos.length, true);
         return true;
       });
     };

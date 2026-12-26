@@ -203,6 +203,51 @@ html[class*="wy-mode-"] #video-container {
   cursor: grab;
   user-select: none;
 }
+/* картинка вместо ролика: то же кадрирование, что у слоёв homeDissolve.js (80×125) */
+#video-container .wy-home-poster {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 100.6%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 80 / 125;
+  object-fit: fill;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+}
+.wy-home-play {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  z-index: 4;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 1px solid rgba(0, 255, 255, .5);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .72);
+  color: #fff;
+  font: 600 16px/1.2 Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.wy-home-play[hidden] {
+  display: none;
+}
+.wy-home-play:hover,
+.wy-home-play:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #0ff;
+}
+.wy-home-play:disabled {
+  cursor: progress;
+  opacity: .85;
+}
 .wy-hd-ambient {
   position: absolute;
   inset: 0;

@@ -70,7 +70,9 @@
         if (v.style.opacity !== "1" || v.readyState < 2) return;
         if (!best || (+v.style.zIndex || 0) > (+best.style.zIndex || 0)) best = v;
       });
-      return best;
+      if (best) return best;
+      var pic = box.querySelector(".wy-home-poster");   // ролик не включён — цвета с картинки
+      return pic && pic.complete && pic.naturalWidth ? pic : null;
     }
     setInterval(function () {
       if (mode !== "wide" || document.hidden || !ctx) return;
@@ -119,7 +121,8 @@
       if (m === "light") {
         if (window.wy_home_pause) window.wy_home_pause();
       } else {
-        if (window.WY_HomeVideosStart) window.WY_HomeVideosStart();
+        // сам повернулся телефон (save === false) — это не просьба качать ролики
+        if (window.WY_HomeVideosStart && (save !== false || window.WY_HomeAutoplay)) window.WY_HomeVideosStart();
         if (window.wy_home_resume) window.wy_home_resume();
       }
       // размеры контейнера сменились — пересчитать слои видео и меню

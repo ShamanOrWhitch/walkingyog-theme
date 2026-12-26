@@ -21,9 +21,23 @@ get_header();
     <img src="https://walkingyog.com/wp-content/uploads/2025/12/downloader.gif" alt="loading">
 </div>
 
-<div id="video-container" aria-hidden="true">
-    <canvas id="dissolve-canvas"></canvas>
+<!-- Картинка — первый кадр первого ролика, видна сразу. Ролик грузится сам только
+     на быстрой связи, иначе по кнопке (WY_HomeAutoplay ниже). -->
+<div id="video-container">
+    <img class="wy-home-poster" src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/home-poster.webp" alt="" width="480" height="854" fetchpriority="high" loading="eager" data-no-lazy="1" draggable="false">
+    <canvas id="dissolve-canvas" aria-hidden="true"></canvas>
+    <button type="button" class="wy-home-play" hidden><span class="wy-home-play__icon" aria-hidden="true">&#9654;&#xFE0E;</span><span class="wy-home-play__text">Включить видео</span></button>
 </div>
+<script>
+/* картинка готова — заставку убираем сразу, не ждём 2 секунды из footer.php */
+(function () {
+  var img = document.querySelector(".wy-home-poster"), pre = document.getElementById("wy-preloader");
+  if (!img || !pre) return;
+  function off() { pre.classList.add("hide"); }
+  if (window.WY_HOME_MODE === "light" || img.complete) off();
+  else { img.addEventListener("load", off); img.addEventListener("error", off); }
+})();
+</script>
 
 <style>
   /* Базовые стили: упрощены и не конфликтуют с другими частями темы */
@@ -35,7 +49,7 @@ get_header();
   h1,h2,h4,p{color:#fff !important;text-shadow:0 0 8px #000}
   .panel{background:var(--card);border:none;border-radius:12px;padding:18px}
   /* карточка cover и ссылки */
-  .cover { width: 180px; height: 180px; border-radius: 50%; background: url('https://walkingyog.com/wp-content/uploads/2025/10/roothead.gif') center/cover no-repeat; margin: 24px auto 6px; box-shadow: 0 0 30px rgba(255,200,80,0.25); }
+  .cover { width: 180px; height: 180px; border-radius: 50%; background: url('<?php echo esc_url( get_template_directory_uri() ); ?>/images/roothead.webp') center/cover no-repeat; margin: 24px auto 6px; box-shadow: 0 0 30px rgba(255,200,80,0.25); }
   .links { max-width:420px;margin:14px auto; display:flex;flex-direction:column;gap:10px;align-items:center }
   .link { width:100%; display:block; text-decoration:none; background:#0b0b0b; color:#fff; padding:12px 16px; border-radius:12px; text-align:center; border:1px solid rgba(255,255,255,0.04) }
   @media(max-width:640px){
@@ -92,8 +106,8 @@ get_header();
 // сам, только когда выпал фрактальный разлёт (мощный компьютер). Остальные переходы — CSS.
 $wy_js = esc_url( get_template_directory_uri() ) . '/js/';
 ?>
-<script src="<?php echo $wy_js; ?>homeDissolve.js?ver=5"></script>
-<script src="<?php echo $wy_js; ?>homeModes.js?ver=3"></script>
+<script src="<?php echo $wy_js; ?>homeDissolve.js?ver=6"></script>
+<script src="<?php echo $wy_js; ?>homeModes.js?ver=4"></script>
 <script>
 (function(){
   var videos = [
@@ -103,23 +117,55 @@ $wy_js = esc_url( get_template_directory_uri() ) . '/js/';
     "https://walkingyog.com/wp-content/uploads/2025/11/11271-1.mp4",
     "https://walkingyog.com/wp-content/uploads/2025/12/12071.mp4"
   ];
+  // Связь: "fast" — ролики идут сами; "slow" — по кнопке и только один ролик по кругу;
+  // "unknown" (Safari и Firefox скорость не сообщают) — по кнопке, дальше все ролики.
+  function speed() {
+    var c = navigator.connection;
+    if (!c || !c.effectiveType) return "unknown";
+    if (c.saveData || c.effectiveType !== "4g" || (c.downlink && c.downlink < 1.5)) return "slow";
+    if (c.type === "cellular" || !(c.downlink >= 5)) return "unknown";
+    return "fast";
+  }
+  var calm = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  window.WY_HomeAutoplay = !calm && speed() === "fast";
+
+  var button = document.querySelector(".wy-home-play");
+  function say(text, wait) {
+    if (!button) return;
+    button.hidden = !text;
+    button.disabled = !!wait;
+    if (text) button.querySelector(".wy-home-play__text").textContent = text;
+  }
+  if (!window.WY_HomeAutoplay) say("Включить видео");
+  if (button) button.addEventListener("click", function () {
+    if (!started) return window.WY_HomeVideosStart();
+    // запуск уже был, но ролик не пришёл — пробуем ещё раз
+    say("Загружается…", true);
+    window.wy_set_video(0).then(function (ok) { say(ok ? "" : "Повторить", false); });
+  });
+
   // В лёгком виде ролики не грузятся вообще; homeModes.js запустит их,
-  // если гость переключится на полный или 16:9.
+  // если гость сам переключится на полный или 16:9.
   var started = false;
   window.WY_HomeVideosStart = function () {
     if (started || !window.WY_HomeDissolve_Start) return;
     started = true;
+    if (!window.WY_HomeAutoplay) say("Загружается…", true);
     window.WY_HomeDissolve_Start({
       canvasId: "dissolve-canvas",
-      videos: videos,
+      videos: speed() === "slow" ? videos.slice(0, 1) : videos,
+      nextDelay: 6000,
+      onFirst: function (ok) { say(ok ? "" : "Повторить", false); },
       libs: { three: "<?php echo $wy_js; ?>three.min.js", gsap: "<?php echo $wy_js; ?>gsap.min.js" }
     });
   };
   // Autoptimize ставит скриптам defer: к этому моменту homeDissolve.js может быть
   // ещё не выполнен. Отложенные скрипты выполняются до DOMContentLoaded — ждём его.
-  if (window.WY_HOME_MODE !== "light") {
-    if (window.WY_HomeDissolve_Start) window.WY_HomeVideosStart();
-    else document.addEventListener("DOMContentLoaded", window.WY_HomeVideosStart);
+  // Сначала страница и картинка целиком, потом ролик: поэтому load.
+  if (window.WY_HomeAutoplay) {
+    window.addEventListener("load", function () {
+      if (window.WY_HOME_MODE !== "light") window.WY_HomeVideosStart();
+    });
   }
   window.showTrailer = function(){
     var trailer = document.getElementById('trailer');
@@ -182,7 +228,7 @@ $wy_js = esc_url( get_template_directory_uri() ) . '/js/';
       
     </div>
 
-    <video id="trailer" controls preload="none" poster="https://walkingyog.com/wp-content/uploads/2025/10/roothead.gif" style="display:none;max-width:460px;margin:18px auto;border-radius:12px;">
+    <video id="trailer" controls preload="none" poster="<?php echo esc_url( get_template_directory_uri() ); ?>/images/roothead.webp" style="display:none;max-width:460px;margin:18px auto;border-radius:12px;">
       <source src="https://walkingyog.com/wp-content/uploads/2025/10/10066.mp4" type="video/mp4">
       Ваш браузер не поддерживает видео.
     </video>
