@@ -123,6 +123,16 @@ html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:Arial
   .controls-row{ position:static; flex-wrap:wrap; padding:10px 0; }
   .ctrl-btn{ min-height:40px; }
 }
+/* телефон набок: ролик слева во всю высоту, под ним ряд кнопок, превью столбиком справа */
+@media (orientation: landscape) and (max-height: 500px){
+  .jah-stage{ flex-direction:row; align-items:stretch; padding:8px; gap:8px; overflow:hidden; }
+  .jah-wrap{ flex:1 1 auto; width:auto; min-width:0; height:auto; max-height:none; display:flex; flex-direction:column; overflow:hidden; }
+  .jah-wrap video#mainVideo{ flex:1 1 0; height:auto; min-height:0; }
+  .controls-row{ position:static; flex:0 0 auto; flex-wrap:nowrap; overflow-x:auto; padding:6px 0 10px; }
+  .ctrl-btn{ flex:0 0 auto; min-height:36px; padding:6px 9px; white-space:nowrap; }
+  .side-panel{ flex:0 0 132px; width:132px; max-height:none; flex-direction:column; overflow-x:hidden; overflow-y:auto; padding:0; }
+  .thumb{ width:100%; height:74px; }
+}
 
 /* overlay controls for fullscreen manual Prev/Next */
 .fs-controls {

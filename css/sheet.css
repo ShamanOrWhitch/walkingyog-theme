@@ -1070,3 +1070,125 @@ body.admin-bar .wy-home-btn { top: 46px; }
     padding-right: max(4vw, calc((100% - 1100px) / 2));
   }
 }
+
+/* ---------- Телефон набок: страница видна целиком, без пустоты сверху ----------
+   Афиша или картина слева либо справа по высоте экрана, текст рядом. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .container:has(> #site-main > .wy-yoga),
+  .container:has(> #site-main > .wy-classes),
+  .container:has(> #site-main > .wy-labsec),
+  .container:has(> #site-main > .wy-mod),
+  .container:has(> #site-main > .wy-lab) {
+    padding-top: 0;
+  }
+  .wy-yoga,
+  .wy-classes,
+  .wy-labsec,
+  .wy-mod {
+    padding: 14px max(16px, env(safe-area-inset-right)) 40px max(72px, calc(env(safe-area-inset-left) + 60px)); /* слева место для кнопки «домой» */
+  }
+  .wy-sheet__title {
+    margin-bottom: 8px;
+    font-size: 1.5rem;
+  }
+  .wy-chest {
+    right: 8px;
+    bottom: 8px;
+    width: 46px;
+    height: 46px;
+  }
+  .wy-pager {
+    margin-bottom: 8px;
+  }
+  .wy-pager__mid {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .wy-yoga__grid,
+  .wy-yoga__grid--hero {
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    gap: 18px;
+  }
+  .wy-yoga__grid .wy-yoga__poster,
+  .wy-yoga__grid--hero .wy-yoga__poster {
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 104px); /* над афишей листалка и заголовок */
+    margin: 0 auto;
+    aspect-ratio: auto;
+  }
+  .wy-dance .wy-yoga__grid {
+    grid-template-columns: minmax(0, min(38%, calc(100vh - 28px))) minmax(0, 1fr);
+  }
+  .wy-yoga__grid--hero .wy-yoga__info {
+    display: block;
+  }
+  .wy-yoga__map,
+  .wy-class-video video {
+    max-height: calc(100vh - 28px);
+  }
+  .wy-class-video video {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .wy-classes__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 10px 0;
+  }
+  .wy-classes__card img {
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 170px);
+    align-self: flex-start;
+    object-fit: contain;
+  }
+
+  .wy-lab {
+    padding: 8px 0;
+  }
+  .wy-lab__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    clip: rect(0 0 0 0);
+  }
+  .wy-lab__map {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    width: min(100%, calc((100vh - 16px) * 1.5));
+    aspect-ratio: 3 / 2;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .wy-lab__zone {
+    aspect-ratio: auto;
+    border-radius: 0;
+    background-size: 200% 200%;
+  }
+  .wy-lab__label { /* названия уже нарисованы на картине */
+    display: none;
+  }
+
+  .wy-labsec__art {
+    float: right;
+    width: 42%;
+    height: min(200px, calc(100vh - 100px));
+    margin: 0 0 12px 18px;
+  }
+  .wy-labsec__cards {
+    clear: both;
+  }
+
+  .wy-mod__hero:not(.wy-mod__hero--text) {
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+    gap: 18px;
+  }
+  .wy-mod__cover {
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 28px);
+  }
+}
