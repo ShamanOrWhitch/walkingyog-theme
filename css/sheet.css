@@ -1259,3 +1259,41 @@ body.admin-bar .wy-home-btn { top: 46px; }
     max-height: calc(100vh - 28px);
   }
 }
+
+/* The game page (bcm4sa): the whole width of the screen, no column and no fields. Owner 27.12.2026: "the window has shrunk, a template got applied". */
+body.wy-game-page > .container,
+body.wy-game-page .site-main {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.wy-sheet.wy-game {
+  padding: 0;
+}
+.wy-game .wy-sheet__content > p:empty,
+.wy-game .wy-sheet__content > br {
+  display: none;
+}
+/* The game itself keeps 16:9 and always fits the height of the window. A phone held upright keeps its own layout. */
+@media (min-width: 900px) {
+  .wy-game .bcm-mini-sim:not(:fullscreen) {
+    width: min(100%, 177.78vh);
+    width: min(100%, 177.78dvh);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+  }
+}
+/* The donation box stands over the lower menu of Galia Desk on a phone, not on its buttons. */
+@media (max-width: 767px) {
+  .wy-game-page .wy-chest {
+    bottom: 84px;
+    width: 52px;
+    height: 52px;
+  }
+}
+/* The way home stays at the head of the page: over the game it would lie on its panel. */
+.wy-game-page .wy-home-btn {
+  position: absolute;
+}
